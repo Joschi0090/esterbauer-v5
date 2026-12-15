@@ -1953,6 +1953,23 @@ html, body {
 .eb-gal.eb-wide .eb-fig:first-child .eb-img {
   aspect-ratio: 16 / 8;
 }
+/* 6er-Bildblöcke (gerade Anzahl, z. B. Referenzen Portfolio 04 & 05): sauberes 3×2 Raster ohne Einzelkarte */
+.eb-gal.eb-even .eb-fig:first-child {
+  grid-column: auto;
+}
+.eb-gal.eb-even .eb-fig:first-child .eb-img,
+.eb-gal.eb-wide.eb-even .eb-fig:first-child .eb-img {
+  aspect-ratio: 4 / 3;
+}
+
+/* Lightbox immer sauber ÜBER Navigation (.nav z-index: 110) und Menü-Overlay (.overlay z-index: 999) */
+.lightbox {
+  z-index: 1100 !important;
+}
+.lightbox .lb-close,
+.lightbox .lb-btn {
+  z-index: 1110 !important;
+}
 .eb-img img {
   width: 100% !important;
   height: 100% !important;

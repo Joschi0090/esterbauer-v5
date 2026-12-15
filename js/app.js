@@ -381,7 +381,7 @@ const EB_BLOCKS={
 };
 const ebBlock=(ey,title,items,wide=false,altSec=false,ctaHtml='')=>`<section class="section ${altSec?'light':''} eb-block"><div class="wrap">
   <div class="eb-head"><div><span class="eyebrow">${ey}</span><h2 class="h-l">${title}</h2></div>${ctaHtml}</div>
-  <div class="eb-gal${wide?' eb-wide':''}">${items.map(([src,cap])=>`<figure class="eb-fig"><div class="eb-img b-img" data-zoom="${src}" data-cap="${cap}"><img src="${src}" alt="${cap}" loading="lazy"></div><figcaption>${cap}</figcaption></figure>`).join('')}</div>
+  <div class="eb-gal${wide?' eb-wide':''}${items.length%2===0?' eb-even':''}">${items.map(([src,cap])=>`<figure class="eb-fig"><div class="eb-img b-img" data-zoom="${src}" data-cap="${cap}"><img src="${src}" alt="${cap}" loading="lazy"></div><figcaption>${cap}</figcaption></figure>`).join('')}</div>
 </div></section>`;
 
 P.referenzen=()=>`${phero('media/eb/eb_01.webp','<span>Referenzen &amp; Portfolio</span>','Gebaute Architektur.<br><em>In Holz umgesetzt.</em>','Zehn ausführliche Projekt-Referenzen sowie alle 27 Architektur-Einblicke aus Salzburg, Oberösterreich, Bayern und Niederösterreich.')}
@@ -402,7 +402,7 @@ P.referenz=(slug)=>{const r=REFS.find(x=>x.slug===slug);if(!r)return P.notfound(
   <div class="prose reveal"><p>${r.text}</p><p>Falls wir damit Ihr Interesse wecken konnten und Sie gerne auch ein Projekt mit uns realisieren wollen, machen Sie doch gleich einen Beratungstermin mit uns aus. Wir freuen uns!</p><a class="btn solid" href="/kontakt">Beratungstermin ${arr}</a></div>
 </div></section>
 ${r.imgs.length>1?`<section class="section"><div class="wrap">${gallery(r.imgs.concat(r.imgs.length<4?[]:[]))}</div></section>`:''}
-<section class="section tight light"><div class="wrap"><a class="refc wide" href="/referenzen/${next.slug}" style="aspect-ratio:21/9">${next.video?`<img src="${im('oposter')}" alt="">`:`<img src="${im(next.imgs[0])}" alt="">`}<div class="t"><small>Nächstes Projekt · ${next.ort}</small><b>${next.fam} →</b></div></a></div></section>`};
+<section class="section tight light"><div class="wrap"><a class="refc wide" href="/referenzen/${next.slug}"><div class="ref-media b-img">${next.video?`<img src="${im('oposter')}" alt="">`:`<img src="${im(next.imgs[0])}" alt="">`}</div><div class="t"><small>Nächstes Projekt · ${next.ort}</small><b>${next.fam} →</b></div></a></div></section>`};
 
 P.holzbau40=()=>`${phero('oposter','<span>Holzbau 4.0</span>','Ausblicke in die Zukunft <em>des Holzbaus.</em>','Serielle Sanierung, Holzhybrid, Aufstockung, Modulbau: Was wir seit Jahren für Einfamilienhäuser tun, skalieren wir auf Bestand, Städtebau und Gewerbe.',VID.oberndorf)}
 <section class="section light"><div class="wrap grid2" style="align-items:start">
