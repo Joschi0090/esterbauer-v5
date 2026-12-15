@@ -2231,8 +2231,8 @@ mb.onclick=()=>setMenu(true);$('#menuClose').onclick=()=>setMenu(false);$$('a',o
 const toast=$('#toast');function say(t){toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2600)}
 const lb=$('#lightbox');let lbSet=[],lbCaps=[],lbI=0,lbBack=null;
 function lbShow(i){lbI=(i+lbSet.length)%lbSet.length;const img=lb.querySelector('img');img.src=imx(lbSet[lbI]);const cap=lbCaps[lbI]||'';const one=lbSet.length<2;$$('.lb-btn',lb).forEach(b=>b.hidden=one);$('.lb-count',lb).textContent=(one?'':(lbI+1)+' / '+lbSet.length)+(cap?(one?cap:'  ·  '+cap):'')}
-function lbOpen(keys,i,caps){lbSet=keys;lbCaps=caps||[];lbBack=document.activeElement;lbShow(i);lb.classList.add('open');$('.lb-close',lb).focus({preventScroll:true})}
-function lbClose(){lb.classList.remove('open');if(lbBack&&lbBack.focus)lbBack.focus({preventScroll:true})}
+function lbOpen(keys,i,caps){lbSet=keys;lbCaps=caps||[];lbBack=document.activeElement;lbShow(i);lb.classList.add('open');document.body.classList.add('lb-open');$('.lb-close',lb).focus({preventScroll:true})}
+function lbClose(){lb.classList.remove('open');document.body.classList.remove('lb-open');if(lbBack&&lbBack.focus)lbBack.focus({preventScroll:true})}
 lb.onclick=e=>{if(e.target===lb||e.target.tagName==='IMG')lbClose()};$('.lb-close',lb).onclick=lbClose;$('.lb-prev',lb).onclick=e=>{e.stopPropagation();lbShow(lbI-1)};$('.lb-next',lb).onclick=e=>{e.stopPropagation();lbShow(lbI+1)};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbShow(lbI+1);else if(e.key==='ArrowLeft')lbShow(lbI-1)});
 let lbX=0;lb.addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-lbX;if(Math.abs(dx)>50)lbShow(lbI+(dx<0?1:-1))});
@@ -2996,6 +2996,7 @@ P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
   <div class="mk-img tri">${GATE.map(([h,t,x,k,alt,subs],i)=>`<a class="tp" href="/${h}"><img data-full src="${im(k)}" alt="${alt}" fetchpriority="high"><span class="tp-t"><i>0${i+1} / 03</i><b>${t}</b><em>${x}</em><small class="tp-sub">${subs}</small><u class="gt-go">Bereich öffnen ${arr}</u></span></a>`).join('')}</div>
   <svg class="mk-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkMtop" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9600" height="8900"><rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="520" fill="#000" data-ch="2">Holz.</text></g></mask></defs><rect x="-4000" y="-4000" width="9600" height="8900" fill="#1b211c" mask="url(#mkMtop)"/></svg>
   <div class="mk-pre wrap"><h1 class="claim" data-nosplit aria-label="Architektur. In Holz gedacht. – Esterbauer Holzbau">Architektur. <em>In Holz gedacht.</em></h1><span class="mk-r">Holzbau · Moosdorf · Salzburg · OÖ · Bayern</span></div>
+  <span class="mk-scroll" aria-hidden="true">Scrollen <i>↓</i></span>
 </div></section>
 <section class="section light eb-intro"><div class="wrap grid2" style="align-items:center">
   <div class="reveal"><span class="eyebrow">Unsere Haltung</span><h2 class="h-l">Raum für<br><em>besondere Ideen.</em></h2></div>
@@ -3082,6 +3083,8 @@ function injectSubnav(a,b){
   const ph=app.querySelector('.phero');
   if(ph)ph.insertAdjacentElement('afterend',bar);
   else app.insertAdjacentElement('afterbegin',bar);
+  const onLink=bar.querySelector('.subbar-links a.on');
+  if(onLink&&onLink.scrollIntoView)requestAnimationFrame(()=>{try{onLink.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'})}catch(e){}});
 }
 function rewriteLinks(scope){
   if(LIVE)return;
@@ -3111,24 +3114,51 @@ function initB(){
   if(window.__PRE)return;
   if(lenis)lenis.scrollTo(0,{immediate:true,force:true});
   navTall=!!$('.phero,.s-hero',app);
-  // Überschriften: Wörter steigen aus der Zeile
-  $$('h1,h2,[data-split]',app).forEach(h=>{if(h.closest('[data-nosplit],.b3,.ctl,.tourpage,.lightbox')||h.hasAttribute('data-nosplit')||h.id||h.querySelector('[id]'))return;splitWords(h);h.classList.add('rise')});
+  // Überschriften: Wörter steigen aus der Zeile (Hero-H1 bleibt ab 0ms sichtbar, nie versteckt!)
+  $$('h1,h2,[data-split]',app).forEach(h=>{if(h.closest('[data-nosplit],.phero,.b3,.ctl,.tourpage,.lightbox')||h.hasAttribute('data-nosplit')||h.id||h.querySelector('[id]'))return;splitWords(h);h.classList.add('rise')});
   $$('[data-fill]',app).forEach(splitWords);
   // Bilder öffnen sich von oben
-  $$('.img,.vid',app).forEach(el=>{if(el.closest('.gal,.b3,.viewer,.tourpage,.track,.card,.stat6')||el.classList.contains('viewer'))return;el.classList.add('b-img')});
+  $$('.img,.vid',app).forEach(el=>{if(el.closest('.phero,.gal,.b3,.viewer,.tourpage,.track,.card,.stat6')||el.classList.contains('viewer'))return;el.classList.add('b-img')});
   $$('.hrow-img',app).forEach(el=>el.classList.add('b-img'));
   $$('.stat6 figure,.gal .img,.feat>div,.hurdle,.tile,.card,.refc,.roof,.testi figure,.checklist li,.member,.job',app).forEach((el,i)=>{el.classList.add('b-up');el.style.setProperty('--d',(i%3)*.09+'s')});
-  $$('.section .eyebrow,.prose,p.lead',app).forEach(el=>{if(!el.closest('.b-up,.s-hero,.s-mask,.s-chap,.ch,.check,.ctl'))el.classList.add('b-up')});
+  $$('.section .eyebrow,.prose,p.lead',app).forEach(el=>{if(!el.closest('.b-up,.s-hero,.s-mask,.s-chap,.ch,.check,.ctl,.phero'))el.classList.add('b-up')});
   // Zahlen zählen hoch
-  const cnt=el=>{const to=+el.dataset.count,from=el.dataset.from?+el.dataset.from:0,t0=performance.now(),d=1700;if(reduce||to<2){el.textContent=to;return}const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('b-in');$$('[data-count]',e.target).forEach(cnt);io.unobserve(e.target)}}),{threshold:.04,rootMargin:'0px 0px -2% 0px'});
-  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('b-in');io2.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-  $$('.rise,.b-up',app).forEach(el=>io.observe(el));$$('.b-img',app).forEach(el=>io2.observe(el));cleanup.push(()=>{io.disconnect();io2.disconnect()});
+  const cnt=el=>{if(el.dataset.counted)return;el.dataset.counted='1';const to=+el.dataset.count,from=el.dataset.from?+el.dataset.from:0,t0=performance.now(),d=1700;if(reduce||to<2){el.textContent=to;return}const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  const revealEl=el=>{if(el.classList.contains('b-in'))return;el.classList.add('b-in');$$('[data-count]',el).forEach(cnt)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){revealEl(e.target);io.unobserve(e.target)}}),{threshold:.01,rootMargin:'120px 0px 120px 0px'});
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('b-in');io2.unobserve(e.target)}}),{threshold:.01,rootMargin:'100px 0px 100px 0px'});
+  $$('.rise,.b-up',app).forEach(el=>io.observe(el));$$('.b-img',app).forEach(el=>io2.observe(el));
+  // Sicherheits-Sweeper: nichts im oder über dem Viewport bleibt jemals unsichtbar (auch bei schnellem Scrollen / Mobile)
+  const sweep=()=>{const lim=innerHeight+140;$$('.rise:not(.b-in),.b-up:not(.b-in)',app).forEach(el=>{if(el.getBoundingClientRect().top<lim){revealEl(el);io.unobserve(el)}});$$('.b-img:not(.b-in)',app).forEach(el=>{if(el.getBoundingClientRect().top<lim){el.classList.add('b-in');io2.unobserve(el)}});$$('.reveal:not(.in)',app).forEach(el=>{if(el.getBoundingClientRect().top<lim)el.classList.add('in')})};
+  requestAnimationFrame(sweep);setTimeout(sweep,260);setTimeout(sweep,900);
+  addEventListener('scroll',sweep,{passive:true});
+  cleanup.push(()=>{io.disconnect();io2.disconnect();removeEventListener('scroll',sweep)});
   // Szenen: Fortschritt 0–1 als CSS-Variable
   const scenes=$$('[data-scene]',app).map(el=>({el,cur:0,first:true})),ph=$('.phero',app),rails=$$('.s-rail',app),hero=$('.s-hero',app),pars=$$('[data-par]',app),mask=$('.s-mask',app),chap=$('.s-chap',app);
   scenes.forEach(s=>{if(s.el.classList.contains('s-rail')){s.rn=$('.rail-n',s.el);s.rc=$$('.track figure',s.el).length;s.ln=0}});const measure=()=>{rails.forEach(rail=>{const tr=$('.track',rail);rail.style.setProperty('--tx',Math.max(0,tr.scrollWidth-innerWidth))})};measure();setTimeout(measure,600);addEventListener('resize',measure);cleanup.push(()=>removeEventListener('resize',measure));
-  // Wortmaske: Skalierung um den Stamm des „l“
-  scenes.forEach(s=>{if(!s.el.classList.contains('s-mask'))return;s.mg=$('.mk-g',s.el);s.mo=[800,430];const tx=$('text',s.el);const fit=()=>{try{const b=tx.getExtentOfChar(+tx.dataset.ch||2);let ty=0;try{ty=new DOMMatrix(getComputedStyle(tx).transform).m42||0}catch(e){}s.mo=[b.x+b.width*.5,b.y+b.height*.52+ty];let r=s.mg.querySelector('rect');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('fill','#000');s.mg.appendChild(r)}const fs=parseFloat(getComputedStyle(tx).fontSize)||parseFloat(tx.getAttribute('font-size'))||520,w=fs*.05,h=fs*.26;r.setAttribute('x',s.mo[0]-w/2);r.setAttribute('y',s.mo[1]-h/2);r.setAttribute('width',w);r.setAttribute('height',h)}catch(e){}};fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1200)});
+  // Wortmaske: Auto-Fit gegen Abschneiden auf jedem Smartphone + Skalierung exakt um den Stamm des „l“
+  scenes.forEach(s=>{if(!s.el.classList.contains('s-mask'))return;s.mg=$('.mk-g',s.el);s.mo=[800,430];const svg=$('.mk-svg',s.el),tx=$('text',s.el);const baseFs=parseFloat(tx.getAttribute('font-size'))||520;const fit=()=>{try{
+    const rct=svg.getBoundingClientRect();
+    const portrait=rct.height>rct.width;
+    tx.setAttribute('y',portrait?'520':'590');
+    tx.style.transform='none';
+    tx.style.fontSize=(portrait?Math.min(baseFs,240):baseFs)+'px';
+    const sc=Math.max(rct.width/1600,rct.height/900)||1;
+    const visW=rct.width/sc;
+    const bb=tx.getBBox();
+    const maxW=visW*(portrait?.76:.86);
+    if(bb.width>0&&bb.width>maxW){
+      const curFs=parseFloat(getComputedStyle(tx).fontSize)||baseFs;
+      const nextFs=Math.max(84,Math.floor(curFs*(maxW/bb.width)));
+      tx.style.fontSize=nextFs+'px';
+    }
+    const b=tx.getExtentOfChar(+tx.dataset.ch||2);
+    s.mo=[b.x+b.width*.5,b.y+b.height*.52];
+    let r=s.mg.querySelector('rect');
+    if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('fill','#000');s.mg.appendChild(r)}
+    const fs=parseFloat(getComputedStyle(tx).fontSize)||baseFs,w=fs*.05,h=fs*.26;
+    r.setAttribute('x',s.mo[0]-w/2);r.setAttribute('y',s.mo[1]-h/2);r.setAttribute('width',w);r.setAttribute('height',h);
+  }catch(e){}};fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,400);setTimeout(fit,1200);addEventListener('resize',fit);addEventListener('orientationchange',fit);cleanup.push(()=>{removeEventListener('resize',fit);removeEventListener('orientationchange',fit)})});
   let alive=true,spc=0,lastN=0;const root=document.documentElement,k=lenis?.095:.14;let svh=0;if(!lenis){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d);svh=d.offsetHeight;addEventListener('orientationchange',()=>setTimeout(()=>{svh=d.offsetHeight},400));cleanup.push(()=>d.remove())}
   const tick=()=>{if(!alive)return;requestAnimationFrame(tick);const vh=svh||innerHeight;
     scenes.forEach(s=>{const r=s.el.getBoundingClientRect(),span=r.height-vh;if(r.bottom<-vh||r.top>vh*2)return;const t=span>0?Math.max(0,Math.min(1,-r.top/span)):(r.top<vh?1:0);s.cur=s.first||reduce?t:s.cur+(t-s.cur)*k;s.first=false;if(Math.abs(t-s.cur)<.0004)s.cur=t;s.el.style.setProperty('--p',s.cur.toFixed(4));
