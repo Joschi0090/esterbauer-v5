@@ -3155,17 +3155,12 @@ function initB(){
     }
     const b=tx.getExtentOfChar(+tx.dataset.ch||2);
     s.mo=[b.x+b.width*.5,b.y+b.height*.52];
-    let r=s.mg.querySelector('rect');
-    if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('fill','#000');s.mg.appendChild(r)}
-    const fs=parseFloat(getComputedStyle(tx).fontSize)||baseFs,w=fs*.034,h=fs*.24;
-    r.setAttribute('x',s.mo[0]-w/2);r.setAttribute('y',s.mo[1]-h/2);r.setAttribute('width',w);r.setAttribute('height',h);
-    r.setAttribute('opacity','0');
-    s.mr=r;
+    const oldR=s.mg.querySelector('rect');if(oldR)oldR.remove();
   }catch(e){}};fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,400);setTimeout(fit,1200);addEventListener('resize',fit);addEventListener('orientationchange',fit);cleanup.push(()=>{removeEventListener('resize',fit);removeEventListener('orientationchange',fit)})});
   let alive=true,spc=0,lastN=0;const root=document.documentElement,k=lenis?.095:.14;let svh=0;if(!lenis){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d);svh=d.offsetHeight;addEventListener('orientationchange',()=>setTimeout(()=>{svh=d.offsetHeight},400));cleanup.push(()=>d.remove())}
   const tick=()=>{if(!alive)return;requestAnimationFrame(tick);const vh=svh||innerHeight;
     scenes.forEach(s=>{const r=s.el.getBoundingClientRect(),span=r.height-vh;if(r.bottom<-vh||r.top>vh*2)return;const t=span>0?Math.max(0,Math.min(1,-r.top/span)):(r.top<vh?1:0);s.cur=s.first||reduce?t:s.cur+(t-s.cur)*k;s.first=false;if(Math.abs(t-s.cur)<.0004)s.cur=t;s.el.style.setProperty('--p',s.cur.toFixed(4));
-      if(s.mg){const mg=s.mg,mo=s.mo;const a=Math.max(0,Math.min(1,(s.cur-.12)/.6)),sc=Math.exp(Math.pow(a,1.6)*Math.log(240));mg.setAttribute('transform',`translate(${mo[0]} ${mo[1]}) scale(${sc.toFixed(3)}) translate(${-mo[0]} ${-mo[1]})`);if(s.mr)s.mr.setAttribute('opacity',a>.24?'1':'0')}
+      if(s.mg){const mg=s.mg,mo=s.mo;const a=Math.max(0,Math.min(1,(s.cur-.12)/.6)),sc=Math.exp(Math.pow(a,1.6)*Math.log(240));mg.setAttribute('transform',`translate(${mo[0]} ${mo[1]}) scale(${sc.toFixed(3)}) translate(${-mo[0]} ${-mo[1]})`)}
       if(s.rn){const n=Math.min(s.rc,1+Math.floor(s.cur*(s.rc+.2)));if(n!==s.ln){s.ln=n;s.rn.textContent=String(n).padStart(2,'0')}}
       if(s.el===chap){const n=s.cur<.3?1:s.cur<.63?2:3;if(chap.dataset.n!=n)chap.dataset.n=n}});
     if(hero)hero.classList.toggle('live',scenes[0].cur>.62);
