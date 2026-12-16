@@ -1430,16 +1430,59 @@ html, body {
   border-color: var(--green) !important;
   color: #ffffff !important;
 }
-.section.light .member .t b,
-.section.light .member .t a {
+.section.light .member,
+.member {
+  background: #1b211c !important;
+  border: 1px solid rgba(242, 239, 232, .14) !important;
   color: #f4f1ea !important;
 }
-.section.light .member .t small {
-  color: rgba(242, 239, 232, .65) !important;
+.section.light .member .t,
+.member .t {
+  background: #1b211c !important;
+}
+.section.light .member .t b,
+.member .t b {
+  color: #ffffff !important;
+}
+.section.light .member .t small,
+.member .t small {
+  color: rgba(242, 239, 232, .76) !important;
+}
+.section.light .member .t a,
+.member .t a {
+  color: #9cd372 !important;
+}
+.section.light .member .t a:hover,
+.member .t a:hover {
+  color: #ffffff !important;
+}
+.section.light .testi figure,
+.testi figure {
+  background: #1b211c !important;
+  border: 1px solid rgba(242, 239, 232, .12) !important;
+  color: #f4f1ea !important;
+}
+.section.light .testi figure blockquote,
+.testi figure blockquote {
+  color: #f4f1ea !important;
+}
+.section.light .testi figure figcaption,
+.testi figure figcaption {
+  color: rgba(242, 239, 232, .72) !important;
+}
+.section.light .checklist li,
+.checklist li {
+  background: #1b211c !important;
+  border: 1px solid rgba(242, 239, 232, .1) !important;
+  color: #f4f1ea !important;
 }
 .section.light .jobs-list a {
+  background: #1b211c !important;
   border-color: var(--eb-border) !important;
   color: #f4f1ea !important;
+}
+.section.light .jobs-list a:hover {
+  background: #242d25 !important;
 }
 .section.light .jobs-list a span {
   color: rgba(242, 239, 232, .72) !important;
@@ -2097,32 +2140,82 @@ h1:focus-visible,
   box-shadow: none !important;
 }
 
-/* B. Scroll-Hinweis im Start-Opening ("Scrollen ↓") — verschwindet beim ersten Scroll */
+/* B. Echte Holztextur hinter der "Holz."-Maske + großer klickbarer Scroll-Down-Button mit Pfeil */
+.mk-wood {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: calc(1 - clamp(0, calc((var(--p) - .06) / .32), 1));
+  will-change: opacity;
+}
+.mk-wood img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(1.06) brightness(0.98);
+  transform: scale(calc(1.08 - var(--a) * .08));
+}
+.s-open .mk-svg {
+  z-index: 2 !important;
+}
+.s-open .mk-pre {
+  z-index: 4 !important;
+}
+
+@keyframes ebScrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
 .mk-scroll {
   position: absolute;
   left: 50%;
-  bottom: clamp(24px, 4.5vh, 46px);
+  bottom: clamp(28px, 5.5vh, 56px);
   transform: translateX(-50%);
-  z-index: 6;
+  z-index: 8;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
+  gap: 14px;
+  padding: 12px 14px 12px 26px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 239, 232, .22);
-  background: rgba(20, 25, 21, .72);
-  color: rgba(242, 239, 232, .88);
+  border: 1.5px solid rgba(132, 194, 86, .62);
+  background: rgba(24, 31, 25, .88);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .42);
+  color: #f6f4ee;
   font-family: "Inter Tight", var(--body);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
-  pointer-events: none;
+  cursor: pointer;
+  pointer-events: auto;
   opacity: calc(1 - clamp(0, var(--p) * 5, 1));
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.mk-scroll:hover {
+  background: rgba(45, 74, 34, .92);
+  border-color: #84c256;
+  transform: translateX(-50%) translateY(-2px);
 }
 .mk-scroll i {
   font-style: normal;
-  color: var(--green-soft);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #5a9638;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+}
+.mk-scroll svg {
+  width: 20px;
+  height: 20px;
+  animation: ebScrollBounce 1.8s ease-in-out infinite;
+}
+.s-open.live .mk-scroll {
+  pointer-events: none;
 }
 
 /* C. "Holz."-Schriftzug im Hochformat: garantiert unabgeschnitten vor & nach JS-Auto-Fit */
@@ -2219,7 +2312,15 @@ body.menu-open .mbar {
     text-align: center !important;
   }
   .mk-scroll {
-    bottom: 24px !important;
+    bottom: 28px !important;
+    padding: 10px 12px 10px 20px !important;
+    font-size: 13px !important;
+    gap: 12px !important;
+  }
+  .mk-scroll i {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
   }
 
   /* Alle 3 Startseiten-Karten (.tp) sitzen sauber ZWISCHEN Header und Bottom-Dock, null Rechts-Versatz */
