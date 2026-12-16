@@ -2826,6 +2826,9 @@ body.menu-open .mbar {
   line-height: 1.58;
   color: rgba(242, 239, 232, .88);
 }
+.job-note p + p {
+  margin-top: 8px;
+}
 .job-actions {
   margin-top: 24px;
   display: flex;

@@ -456,11 +456,81 @@ ${ctaBlock(false)}`;
 
 const JOBS=[
   {
-    badge:'Führung & Produktion · Holzfertighausbau & Holzmodulbau',
+    badge:'STELLENPROFIL',
+    title:'Senior Kalkulant &amp; Technischer Einkäufer Holzbau / Holzmodulbau (m/w/d)',
+    meta:['Standort: 5141 Moosdorf','Anstellung: Vollzeit, 40 Wochenstunden','Gehalt: Ab € 55.000 brutto jährlich, mit Bereitschaft zur Überzahlung je nach Qualifikation und Berufserfahrung.'],
+    intro:'',
+    sections:[
+      ['Aufgaben und Verantwortungsbereich',[
+        'Eigenverantwortliche Angebots-, Auftrags- und Nachkalkulation von Holzbau- und Holzmodulbauprojekten',
+        'Selbstständiger technischer und kaufmännischer Einkauf einschließlich Angebotsvergleichen, Preis- und Nachverhandlungen',
+        'Kaufmännische und technische Projektabwicklung in Zusammenarbeit mit Projektleitung, Produktion und Montage',
+        'Bedarfsermittlung, Materialbestellungen und Überwachung der Liefertermine',
+        'Laufende Kosten- und Budgetkontrolle sowie Optimierung der Projektwirtschaftlichkeit',
+        'Erstellung und Prüfung von Abrechnungen, Nachträgen sowie Lieferanten- und Subunternehmerrechnungen',
+        'Aktive Optimierung der Einkaufskonditionen, Materialkosten und internen Prozesse'
+      ]],
+      ['Fachliches Anforderungsprofil',[
+        'Abgeschlossene technische Ausbildung im Bereich Holzbau, Zimmerei, Bautechnik oder vergleichbare Qualifikation',
+        'Zwingend mehrjährige Berufserfahrung im Holzbau, idealerweise im Holzmodulbau',
+        'Mehrjährige Erfahrung im technischen und kaufmännischen Einkauf',
+        'Fundierte Kenntnisse in Kalkulation, Projektabwicklung und Abrechnung',
+        'Sicherer Umgang mit branchenüblichen Kalkulationsprogrammen, ERP-Systemen und MS Office'
+      ]],
+      ['Persönliches Anforderungsprofil',[
+        'Hohes Maß an Eigenverantwortung, Selbstständigkeit und Eigeninitiative',
+        'Ausgeprägte Verhandlungssicherheit und Durchsetzungsvermögen',
+        'Selbstbewusstes, resolutes und professionelles Auftreten',
+        'Unternehmerisches Denken sowie ausgeprägtes Kosten- und Ergebnisbewusstsein',
+        'Entscheidungsfreude, Organisationstalent und Hands-on-Mentalität',
+        'Strukturierte, lösungsorientierte und zuverlässige Arbeitsweise'
+      ]]
+    ],
+    notes:[
+      ['Unsere Erwartung',[
+        'Wir suchen eine erfahrene und durchsetzungsstarke Persönlichkeit, die eigenständig wirtschaftliche Verantwortung übernimmt, bestehende Preise und Prozesse kritisch hinterfragt, konsequent nachverhandelt und Optimierungspotenziale erkennt und umsetzt.',
+        'Ziel ist es, durch aktives Handeln die Wirtschaftlichkeit und Rentabilität unserer Projekte nachhaltig zu steigern.'
+      ]]
+    ],
+    subject:'Bewerbung%20Senior%20Kalkulant%20%26%20Technischer%20Einkaeufer%20(m%2Fw%2Fd)'
+  },
+  {
+    badge:'STELLENANZEIGE / TECHNIK · HOLZBAU · MODULBAU · SERIELLE FERTIGUNG',
+    title:'Senior Holzbautechniker (m/w/d) – Arbeitsvorbereitung &amp; Produktionssteuerung',
+    meta:['Arbeitsort: Moosdorf, OÖ','Vollzeit: 40 Std./Woche','Jahresbruttogehalt: 55.000 €'],
+    intro:'Zur Verstärkung unserer technischen Abteilung suchen wir einen erfahrenen Holzbautechniker mit fundierten Kenntnissen im konstruktiven Holzbau, Modulbau sowie in der industriellen und seriellen Fertigung.',
+    sections:[
+      ['Aufgabenbereich',[
+        'Eigenverantwortliche Projektbearbeitung vom Einreichplan über die Ausführungs- und Detailplanung bis zur produktionsgerechten Werk- und Montageplanung.',
+        'Konstruktion und Arbeitsvorbereitung für Holzsystembau, Modulbau und mehrgeschossigen Holzbau.',
+        'Erstellung von Fertigungsunterlagen, Material- und Stücklisten sowie Aufbereitung von CNC-Produktionsdaten.',
+        'Produktionsplanung und -steuerung unter Berücksichtigung von Qualität, Kosten und Terminen.',
+        'Optimierung und Standardisierung von Konstruktionen und seriellen Fertigungsprozessen.',
+        'Koordination zwischen Planung, Projektleitung, Einkauf, Produktion und Montage.',
+        'Weiterentwicklung der Digitalisierung und industriellen Vorfertigung.'
+      ]],
+      ['Anforderungsprofil',[
+        'Abgeschlossene technische Ausbildung im Holzbau, in der Holztechnik oder Bautechnik bzw. vergleichbare Qualifikation.',
+        'Mehrjährige einschlägige Berufserfahrung im Holzbau, Elementbau oder Modulbau.',
+        'Fundierte Kenntnisse im konstruktiven und mehrgeschossigen Holzbau.',
+        'Verständnis für serielle Fertigung, Arbeitsvorbereitung und Produktionssteuerung.',
+        'Voraussetzung: sicherer Umgang mit mindestens einem der folgenden Programme: SEMA, cadwork, hsbcad, Autodesk Revit oder Archicad.',
+        'Kenntnisse in BIM, CNC-Ansteuerung sowie ERP- und Produktionsplanungssystemen von Vorteil.',
+        'Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie unternehmerisches Denken und Qualitäts-, Kosten- und Terminbewusstsein.'
+      ]]
+    ],
+    notes:[
+      ['Unser ideales Bewerberprofil',[
+        'Wir suchen keinen reinen CAD-Zeichner, sondern einen erfahrenen Techniker, der den gesamten Wertschöpfungsprozess im Holz- und Modulbau versteht, bereits in der Planung an Produktion und Montage denkt und die serielle Fertigung aktiv mitgestaltet.'
+      ]]
+    ],
+    subject:'Bewerbung%20Senior%20Holzbautechniker%20(m%2Fw%2Fd)'
+  },
+  {
+    badge:'HOLZFERTIGHAUSBAU &amp; HOLZMODULBAU',
     title:'Produktionsleiter (m/w/d)',
-    sub:'Holzfertighausbau &amp; Holzmodulbau',
-    meta:['Furkern 15, 5141 Moosdorf (OÖ)','Vollzeit','Ab € 67.200,- brutto/Jahr (inkl. 13. &amp; 14. Gehalt)'],
-    intro:'Sie möchten Verantwortung übernehmen und die Zukunft des modernen Holzbaus aktiv mitgestalten? Für unseren Standort in Furkern bei Moosdorf suchen wir eine erfahrene Führungspersönlichkeit für die eigenverantwortliche Leitung unserer Produktion im Holzfertighaus- und Holzmodulbau.',
+    meta:['Dienstort: Furkern 15, 5141 Moosdorf, Oberösterreich','Beschäftigung: Vollzeit','Bruttojahresgehalt: ab € 67.200,-'],
+    intro:'',
     sections:[
       ['Ihre Aufgaben',[
         'Eigenverantwortliche Leitung und Organisation der Produktion im Holzfertighaus- und Holzmodulbau',
@@ -494,75 +564,18 @@ const JOBS=[
         'Sicherer Arbeitsplatz in der Region'
       ]]
     ],
-    noteTitle:'Entlohnung &amp; Rahmenbedingungen',
-    note:'Das Bruttojahresgehalt beträgt ab € 67.200,- auf Vollzeitbasis inklusive 13. und 14. Gehalt. Die tatsächliche Entlohnung richtet sich nach Ausbildung, Qualifikation und einschlägiger Berufserfahrung – eine entsprechende Überzahlung ist ausdrücklich vorgesehen. Die kollektivvertragliche Einstufung erfolgt nach dem jeweils anwendbaren Kollektivvertrag. Wir freuen uns über Bewerbungen aller Geschlechter (m/w/d).',
+    notes:[
+      ['Entlohnung',[
+        'Das Bruttojahresgehalt beträgt ab € 67.200,- auf Vollzeitbasis inklusive 13. und 14. Gehalt.',
+        'Die tatsächliche Entlohnung richtet sich nach Ausbildung, Qualifikation und einschlägiger Berufserfahrung. Eine entsprechende Überzahlung ist ausdrücklich vorgesehen.',
+        'Die kollektivvertragliche Einstufung erfolgt nach dem jeweils anwendbaren Kollektivvertrag.'
+      ]],
+      ['Interesse geweckt?',[
+        'Sie möchten Verantwortung übernehmen und die Zukunft des modernen Holzbaus aktiv mitgestalten? Dann freuen wir uns auf Ihre Bewerbung!',
+        'Arbeitsort: Furkern 15, 5141 Moosdorf · Wir freuen uns über Bewerbungen aller Geschlechter (m/w/d).'
+      ]]
+    ],
     subject:'Bewerbung%20Produktionsleiter%20(m%2Fw%2Fd)'
-  },
-  {
-    badge:'Technik · Holzbau · Modulbau · Serielle Fertigung',
-    title:'Senior Holzbautechniker (m/w/d)',
-    sub:'Arbeitsvorbereitung &amp; Produktionssteuerung',
-    meta:['Moosdorf, OÖ','Vollzeit · 40 Std./Woche','Ab € 55.000,- brutto/Jahr'],
-    intro:'Zur Verstärkung unserer technischen Abteilung suchen wir einen erfahrenen Holzbautechniker mit fundierten Kenntnissen im konstruktiven Holzbau, Modulbau sowie in der industriellen und seriellen Fertigung.',
-    sections:[
-      ['Aufgabenbereich',[
-        'Eigenverantwortliche Projektbearbeitung vom Einreichplan über die Ausführungs- und Detailplanung bis zur produktionsgerechten Werk- und Montageplanung',
-        'Konstruktion und Arbeitsvorbereitung für Holzsystembau, Modulbau und mehrgeschoßigen Holzbau',
-        'Erstellung von Fertigungsunterlagen, Material- und Stücklisten sowie Aufbereitung von CNC-Produktionsdaten',
-        'Produktionsplanung und -steuerung unter Berücksichtigung von Qualität, Kosten und Terminen',
-        'Optimierung und Standardisierung von Konstruktionen und seriellen Fertigungsprozessen',
-        'Koordination zwischen Planung, Projektleitung, Einkauf, Produktion und Montage',
-        'Weiterentwicklung der Digitalisierung und industriellen Vorfertigung'
-      ]],
-      ['Anforderungsprofil',[
-        'Abgeschlossene technische Ausbildung im Holzbau, in der Holztechnik oder Bautechnik bzw. vergleichbare Qualifikation',
-        'Mehrjährige einschlägige Berufserfahrung im Holzbau, Elementbau oder Modulbau',
-        'Fundierte Kenntnisse im konstruktiven und mehrgeschoßigen Holzbau',
-        'Verständnis für serielle Fertigung, Arbeitsvorbereitung und Produktionssteuerung',
-        'Voraussetzung: sicherer Umgang mit mindestens einem der folgenden Programme: SEMA, cadwork, hsbcad, Autodesk Revit oder Archicad',
-        'Kenntnisse in BIM, CNC-Ansteuerung sowie ERP- und Produktionsplanungssystemen von Vorteil',
-        'Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie unternehmerisches Denken und Qualitäts-, Kosten- und Terminbewusstsein'
-      ]]
-    ],
-    noteTitle:'Unser ideales Bewerberprofil',
-    note:'Wir suchen keinen reinen CAD-Zeichner, sondern einen erfahrenen Techniker, der den gesamten Wertschöpfungsprozess im Holz- und Modulbau versteht, bereits in der Planung an Produktion und Montage denkt und die serielle Fertigung aktiv mitgestaltet.',
-    subject:'Bewerbung%20Senior%20Holzbautechniker%20(m%2Fw%2Fd)'
-  },
-  {
-    badge:'Stellenprofil · Kalkulation &amp; Einkauf',
-    title:'Senior Kalkulant &amp; Technischer Einkäufer Holzbau / Holzmodulbau (m/w/d)',
-    sub:'Angebots-, Auftrags- &amp; Nachkalkulation · Technischer Einkauf',
-    meta:['5141 Moosdorf','Vollzeit · 40 Wochenstunden','Ab € 55.000,- brutto/Jahr (+ Überzahlung)'],
-    intro:'Für die wirtschaftliche Steuerung unserer Holzbau- und Holzmodulbauprojekte suchen wir eine erfahrene Persönlichkeit für Kalkulation, technischen und kaufmännischen Einkauf sowie laufende Kosten- und Budgetkontrolle.',
-    sections:[
-      ['Aufgaben und Verantwortungsbereich',[
-        'Eigenverantwortliche Angebots-, Auftrags- und Nachkalkulation von Holzbau- und Holzmodulbauprojekten',
-        'Selbstständiger technischer und kaufmännischer Einkauf einschließlich Angebotsvergleichen, Preis- und Nachverhandlungen',
-        'Kaufmännische und technische Projektabwicklung in Zusammenarbeit mit Projektleitung, Produktion und Montage',
-        'Bedarfsermittlung, Materialbestellungen und Überwachung der Liefertermine',
-        'Laufende Kosten- und Budgetkontrolle sowie Optimierung der Projektwirtschaftlichkeit',
-        'Erstellung und Prüfung von Abrechnungen, Nachträgen sowie Lieferanten- und Subunternehmerrechnungen',
-        'Aktive Optimierung der Einkaufskonditionen, Materialkosten und internen Prozesse'
-      ]],
-      ['Fachliches Anforderungsprofil',[
-        'Abgeschlossene technische Ausbildung im Bereich Holzbau, Zimmerei, Bautechnik oder vergleichbare Qualifikation',
-        'Zwingend mehrjährige Berufserfahrung im Holzbau, idealerweise im Holzmodulbau',
-        'Mehrjährige Erfahrung im technischen und kaufmännischen Einkauf',
-        'Fundierte Kenntnisse in Kalkulation, Projektabwicklung und Abrechnung',
-        'Sicherer Umgang mit branchenüblichen Kalkulationsprogrammen, ERP-Systemen und MS Office'
-      ]],
-      ['Persönliches Anforderungsprofil',[
-        'Hohes Maß an Eigenverantwortung, Selbstständigkeit und Eigeninitiative',
-        'Ausgeprägte Verhandlungssicherheit und Durchsetzungsvermögen',
-        'Selbstbewusstes, resolutes und professionelles Auftreten',
-        'Unternehmerisches Denken sowie ausgeprägtes Kosten- und Ergebnisbewusstsein',
-        'Entscheidungsfreude, Organisationstalent und Hands-on-Mentalität',
-        'Strukturierte, lösungsorientierte und zuverlässige Arbeitsweise'
-      ]]
-    ],
-    noteTitle:'Unsere Erwartung &amp; Gehalt',
-    note:'Wir suchen eine erfahrene und durchsetzungsstarke Persönlichkeit, die eigenständig wirtschaftliche Verantwortung übernimmt, bestehende Preise und Prozesse kritisch hinterfragt, konsequent nachverhandelt und Optimierungspotenziale erkennt und umsetzt. Ziel ist es, durch aktives Handeln die Wirtschaftlichkeit und Rentabilität unserer Projekte nachhaltig zu steigern. Gehalt: ab € 55.000 brutto jährlich, mit Bereitschaft zur Überzahlung je nach Qualifikation und Berufserfahrung.',
-    subject:'Bewerbung%20Senior%20Kalkulant%20%26%20Technischer%20Einkaeufer%20(m%2Fw%2Fd)'
   }
 ];
 const jobCard=(j,i)=>`<details class="job-card"${i===0?' open':''}>
@@ -575,9 +588,9 @@ const jobCard=(j,i)=>`<details class="job-card"${i===0?' open':''}>
     <span class="job-toggle" aria-hidden="true"><b class="t-open">Details öffnen +</b><b class="t-close">Schließen –</b></span>
   </summary>
   <div class="job-body">
-    <p class="job-intro">${j.intro}</p>
-    <div class="job-cols">${j.sections.map(([h,items])=>`<div class="job-sec"><h4>${h}</h4><ul>${items.map(it=>`<li>${it}</li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="job-note"><b>${j.noteTitle}</b><p>${j.note}</p></div>
+    ${j.intro?`<p class="job-intro">${j.intro}</p>`:''}
+    <div class="job-cols"${j.intro?'':' style="margin-top:24px"'}>${j.sections.map(([h,items])=>`<div class="job-sec"><h4>${h}</h4><ul>${items.map(it=>`<li>${it}</li>`).join('')}</ul></div>`).join('')}</div>
+    ${j.notes.map(([t,ps])=>`<div class="job-note"><b>${t}</b>${ps.map(p=>`<p>${p}</p>`).join('')}</div>`).join('')}
     <div class="job-actions">
       <a class="btn solid" href="mailto:jobs@esterbauer-haus.com?subject=${j.subject}">Jetzt auf diese Stelle bewerben ${arr}</a>
       <a class="btn" href="tel:+43774820199">Direkt anrufen · +43 7748 20 199</a>
