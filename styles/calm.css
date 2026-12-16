@@ -2659,3 +2659,186 @@ body.menu-open .mbar {
 .section.light .s-voices figcaption {
   color: rgba(242, 239, 232, .84) !important;
 }
+
+/* 7. Aktuelle Stellenanzeigen (#/jobs): aufklappbare, ruhige Stellen-Karten */
+.job-cards {
+  display: grid;
+  gap: 18px;
+}
+.job-card {
+  background: #1b211c;
+  border: 1px solid rgba(242, 239, 232, .14);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color .25s ease;
+}
+.job-card:hover,
+.job-card[open] {
+  border-color: rgba(132, 194, 86, .52);
+}
+.job-card summary {
+  list-style: none;
+  cursor: pointer;
+  padding: clamp(22px, 2.8vw, 32px) clamp(20px, 3vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.job-card summary::-webkit-details-marker {
+  display: none;
+}
+.job-sum-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.job-badge {
+  display: inline-block;
+  font-family: "Inter Tight", var(--body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9cd372;
+  margin-bottom: 8px;
+}
+.job-card summary h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.job-meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(242, 239, 232, .06);
+  border: 1px solid rgba(242, 239, 232, .14);
+  font-size: 13px;
+  color: rgba(242, 239, 232, .86);
+}
+.job-toggle {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(132, 194, 86, .48);
+  background: rgba(90, 150, 56, .14);
+  color: #e9f5df;
+  font-family: "Inter Tight", var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.job-toggle b {
+  font-weight: 600;
+}
+.job-card:not([open]) .job-toggle .t-close { display: none; }
+.job-card[open] .job-toggle .t-open { display: none; }
+.job-card[open] .job-toggle {
+  background: transparent;
+  border-color: rgba(242, 239, 232, .26);
+  color: rgba(242, 239, 232, .8);
+}
+
+.job-body {
+  padding: 0 clamp(20px, 3vw, 34px) clamp(24px, 3vw, 36px);
+  border-top: 1px solid rgba(242, 239, 232, .1);
+}
+.job-intro {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: rgba(242, 239, 232, .88);
+  margin: 24px 0 26px;
+  max-width: 72ch;
+}
+.job-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px 32px;
+}
+.job-sec {
+  background: #232a24;
+  border: 1px solid rgba(242, 239, 232, .1);
+  border-radius: 3px;
+  padding: 22px 22px 20px;
+}
+.job-sec h4 {
+  font-family: "Inter Tight", var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9cd372;
+  margin: 0 0 14px;
+}
+.job-sec ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.job-sec li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(242, 239, 232, .86);
+}
+.job-sec li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #69a83c;
+}
+.job-note {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-left: 3px solid #69a83c;
+  background: rgba(105, 168, 60, .09);
+  border-radius: 0 3px 3px 0;
+}
+.job-note b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #b7e493;
+  margin-bottom: 6px;
+}
+.job-note p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgba(242, 239, 232, .88);
+}
+.job-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .job-card summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .job-cols {
+    grid-template-columns: 1fr;
+  }
+}

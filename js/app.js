@@ -454,13 +454,154 @@ P.ueberuns=()=>`${phero('media/eb/eb_05.webp','<span>Über uns</span>','Aus dem 
 <section class="section light" style="padding-top:0"><div class="wrap"><span class="eyebrow">Zufriedene Kunden</span><h2 class="h-m" style="margin-bottom:28px">Wenn Erwartungen übertroffen werden.</h2>${testi(3)}</div></section>
 ${ctaBlock(false)}`;
 
-P.jobs=()=>`${phero('w_elektro','<span>Jobs &amp; Karriere · Moosdorf</span>','Mit Holz bauen.<br>Im Team <em>zuhause.</em>','25 Kolleginnen und Kollegen, eigene Fertigungshalle in Furkern und regionale Baustellen in Salzburg, Oberösterreich und Bayern – ohne wochenlange Fernmontage.')}
-<section class="section light"><div class="wrap grid2" style="align-items:start">
-  <div class="reveal"><span class="eyebrow">Aktuelle Stellen in Furkern bei Moosdorf</span><h2 class="h-m" style="margin-bottom:24px">Verstärkung für Halle &amp; Montage.</h2>
-  <div class="jobs-list"><a href="mailto:jobs@esterbauer-haus.com?subject=Bewerbung%20Montagemitarbeiter"><div><b>Montagemitarbeiter Holzbau (m/w/d)</b><span>Vollzeit · Regionale Baustellen in Salzburg, OÖ &amp; Bayern</span></div><span class="btn">Jetzt bewerben</span></a><a href="mailto:jobs@esterbauer-haus.com?subject=Bewerbung%20Produktionsmitarbeiter"><div><b>Produktionsmitarbeiter Elementbau (m/w/d)</b><span>Vollzeit · Trockene Fertigungshalle in Furkern · Fixer Arbeitsplatz</span></div><span class="btn">Jetzt bewerben</span></a></div>
-  <p class="mute" style="margin-top:22px;font-size:15px">Kein langes Bewerbungsformular: Schicken Sie einfach Ihren kurzen Lebenslauf oder rufen Sie an – z. H. Frau Veronika Esterbauer unter <a href="mailto:jobs@esterbauer-haus.com" style="color:var(--green-deep);text-decoration:underline;text-underline-offset:3px">jobs@esterbauer-haus.com</a> oder <a href="tel:+43774820199" style="color:var(--green-deep);text-decoration:underline;text-underline-offset:3px">+43 7748 20 199</a>. Initiativbewerbungen von Zimmerern, Tischlern und Technikern sind jederzeit willkommen.</p></div>
+const JOBS=[
+  {
+    badge:'Führung & Produktion · Holzfertighausbau & Holzmodulbau',
+    title:'Produktionsleiter (m/w/d)',
+    sub:'Holzfertighausbau &amp; Holzmodulbau',
+    meta:['Furkern 15, 5141 Moosdorf (OÖ)','Vollzeit','Ab € 67.200,- brutto/Jahr (inkl. 13. &amp; 14. Gehalt)'],
+    intro:'Sie möchten Verantwortung übernehmen und die Zukunft des modernen Holzbaus aktiv mitgestalten? Für unseren Standort in Furkern bei Moosdorf suchen wir eine erfahrene Führungspersönlichkeit für die eigenverantwortliche Leitung unserer Produktion im Holzfertighaus- und Holzmodulbau.',
+    sections:[
+      ['Ihre Aufgaben',[
+        'Eigenverantwortliche Leitung und Organisation der Produktion im Holzfertighaus- und Holzmodulbau',
+        'Führung, Koordination und Weiterentwicklung der Produktionsmitarbeiter',
+        'Technische Arbeitsvorbereitung, Produktionsplanung und CAD-Bearbeitung',
+        'Koordination zwischen technischem Büro, Produktion und Montage',
+        'Personal-, Kapazitäts- und Terminplanung',
+        'Sicherstellung von Qualität, Wirtschaftlichkeit und termingerechter Fertigung',
+        'Technische Koordination und Mitwirkung bei der Abwicklung von Generalunternehmerprojekten (GU)',
+        'Kontinuierliche Verbesserung der Produktionsprozesse und Arbeitsabläufe',
+        'Enge Zusammenarbeit mit der Geschäftsführung'
+      ]],
+      ['Ihr Profil',[
+        'Abgeschlossene technische Ausbildung im Holzbau (HTL, Holzbaumeister, Zimmermeister oder vergleichbare Qualifikation)',
+        'Mehrjährige einschlägige Berufserfahrung im Holzfertighausbau, Holzmodulbau oder vergleichbaren Holzbau',
+        'Fundierte Kenntnisse in CAD-Programmen, technischer Planung und Arbeitsvorbereitung',
+        'Erfahrung in der Produktionsorganisation und Mitarbeiterführung',
+        'Unternehmerisches Denken, Verantwortungsbewusstsein und Organisationsstärke',
+        'Selbstständige, strukturierte und lösungsorientierte Arbeitsweise',
+        'Teamfähigkeit, Durchsetzungsvermögen und Kommunikationsstärke',
+        'Idealerweise Erfahrung in der GU-Abwicklung',
+        'Wohnsitz in der näheren Umgebung von Moosdorf von Vorteil'
+      ]],
+      ['Wir bieten',[
+        'Verantwortungsvolle Schlüsselposition in einem familiengeführten Unternehmen',
+        'Kombination aus technischem Büro und aktiver Produktionsleitung',
+        'Kurze Entscheidungswege und direkte Zusammenarbeit mit der Geschäftsführung',
+        'Eigenverantwortliches Arbeiten und großen Gestaltungsspielraum',
+        'Kollegiales Betriebsklima und langfristige Perspektive',
+        'Interessante Projekte im modernen Holzfertighaus- und Holzmodulbau',
+        'Sicherer Arbeitsplatz in der Region'
+      ]]
+    ],
+    noteTitle:'Entlohnung &amp; Rahmenbedingungen',
+    note:'Das Bruttojahresgehalt beträgt ab € 67.200,- auf Vollzeitbasis inklusive 13. und 14. Gehalt. Die tatsächliche Entlohnung richtet sich nach Ausbildung, Qualifikation und einschlägiger Berufserfahrung – eine entsprechende Überzahlung ist ausdrücklich vorgesehen. Die kollektivvertragliche Einstufung erfolgt nach dem jeweils anwendbaren Kollektivvertrag. Wir freuen uns über Bewerbungen aller Geschlechter (m/w/d).',
+    subject:'Bewerbung%20Produktionsleiter%20(m%2Fw%2Fd)'
+  },
+  {
+    badge:'Technik · Holzbau · Modulbau · Serielle Fertigung',
+    title:'Senior Holzbautechniker (m/w/d)',
+    sub:'Arbeitsvorbereitung &amp; Produktionssteuerung',
+    meta:['Moosdorf, OÖ','Vollzeit · 40 Std./Woche','Ab € 55.000,- brutto/Jahr'],
+    intro:'Zur Verstärkung unserer technischen Abteilung suchen wir einen erfahrenen Holzbautechniker mit fundierten Kenntnissen im konstruktiven Holzbau, Modulbau sowie in der industriellen und seriellen Fertigung.',
+    sections:[
+      ['Aufgabenbereich',[
+        'Eigenverantwortliche Projektbearbeitung vom Einreichplan über die Ausführungs- und Detailplanung bis zur produktionsgerechten Werk- und Montageplanung',
+        'Konstruktion und Arbeitsvorbereitung für Holzsystembau, Modulbau und mehrgeschoßigen Holzbau',
+        'Erstellung von Fertigungsunterlagen, Material- und Stücklisten sowie Aufbereitung von CNC-Produktionsdaten',
+        'Produktionsplanung und -steuerung unter Berücksichtigung von Qualität, Kosten und Terminen',
+        'Optimierung und Standardisierung von Konstruktionen und seriellen Fertigungsprozessen',
+        'Koordination zwischen Planung, Projektleitung, Einkauf, Produktion und Montage',
+        'Weiterentwicklung der Digitalisierung und industriellen Vorfertigung'
+      ]],
+      ['Anforderungsprofil',[
+        'Abgeschlossene technische Ausbildung im Holzbau, in der Holztechnik oder Bautechnik bzw. vergleichbare Qualifikation',
+        'Mehrjährige einschlägige Berufserfahrung im Holzbau, Elementbau oder Modulbau',
+        'Fundierte Kenntnisse im konstruktiven und mehrgeschoßigen Holzbau',
+        'Verständnis für serielle Fertigung, Arbeitsvorbereitung und Produktionssteuerung',
+        'Voraussetzung: sicherer Umgang mit mindestens einem der folgenden Programme: SEMA, cadwork, hsbcad, Autodesk Revit oder Archicad',
+        'Kenntnisse in BIM, CNC-Ansteuerung sowie ERP- und Produktionsplanungssystemen von Vorteil',
+        'Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie unternehmerisches Denken und Qualitäts-, Kosten- und Terminbewusstsein'
+      ]]
+    ],
+    noteTitle:'Unser ideales Bewerberprofil',
+    note:'Wir suchen keinen reinen CAD-Zeichner, sondern einen erfahrenen Techniker, der den gesamten Wertschöpfungsprozess im Holz- und Modulbau versteht, bereits in der Planung an Produktion und Montage denkt und die serielle Fertigung aktiv mitgestaltet.',
+    subject:'Bewerbung%20Senior%20Holzbautechniker%20(m%2Fw%2Fd)'
+  },
+  {
+    badge:'Stellenprofil · Kalkulation &amp; Einkauf',
+    title:'Senior Kalkulant &amp; Technischer Einkäufer Holzbau / Holzmodulbau (m/w/d)',
+    sub:'Angebots-, Auftrags- &amp; Nachkalkulation · Technischer Einkauf',
+    meta:['5141 Moosdorf','Vollzeit · 40 Wochenstunden','Ab € 55.000,- brutto/Jahr (+ Überzahlung)'],
+    intro:'Für die wirtschaftliche Steuerung unserer Holzbau- und Holzmodulbauprojekte suchen wir eine erfahrene Persönlichkeit für Kalkulation, technischen und kaufmännischen Einkauf sowie laufende Kosten- und Budgetkontrolle.',
+    sections:[
+      ['Aufgaben und Verantwortungsbereich',[
+        'Eigenverantwortliche Angebots-, Auftrags- und Nachkalkulation von Holzbau- und Holzmodulbauprojekten',
+        'Selbstständiger technischer und kaufmännischer Einkauf einschließlich Angebotsvergleichen, Preis- und Nachverhandlungen',
+        'Kaufmännische und technische Projektabwicklung in Zusammenarbeit mit Projektleitung, Produktion und Montage',
+        'Bedarfsermittlung, Materialbestellungen und Überwachung der Liefertermine',
+        'Laufende Kosten- und Budgetkontrolle sowie Optimierung der Projektwirtschaftlichkeit',
+        'Erstellung und Prüfung von Abrechnungen, Nachträgen sowie Lieferanten- und Subunternehmerrechnungen',
+        'Aktive Optimierung der Einkaufskonditionen, Materialkosten und internen Prozesse'
+      ]],
+      ['Fachliches Anforderungsprofil',[
+        'Abgeschlossene technische Ausbildung im Bereich Holzbau, Zimmerei, Bautechnik oder vergleichbare Qualifikation',
+        'Zwingend mehrjährige Berufserfahrung im Holzbau, idealerweise im Holzmodulbau',
+        'Mehrjährige Erfahrung im technischen und kaufmännischen Einkauf',
+        'Fundierte Kenntnisse in Kalkulation, Projektabwicklung und Abrechnung',
+        'Sicherer Umgang mit branchenüblichen Kalkulationsprogrammen, ERP-Systemen und MS Office'
+      ]],
+      ['Persönliches Anforderungsprofil',[
+        'Hohes Maß an Eigenverantwortung, Selbstständigkeit und Eigeninitiative',
+        'Ausgeprägte Verhandlungssicherheit und Durchsetzungsvermögen',
+        'Selbstbewusstes, resolutes und professionelles Auftreten',
+        'Unternehmerisches Denken sowie ausgeprägtes Kosten- und Ergebnisbewusstsein',
+        'Entscheidungsfreude, Organisationstalent und Hands-on-Mentalität',
+        'Strukturierte, lösungsorientierte und zuverlässige Arbeitsweise'
+      ]]
+    ],
+    noteTitle:'Unsere Erwartung &amp; Gehalt',
+    note:'Wir suchen eine erfahrene und durchsetzungsstarke Persönlichkeit, die eigenständig wirtschaftliche Verantwortung übernimmt, bestehende Preise und Prozesse kritisch hinterfragt, konsequent nachverhandelt und Optimierungspotenziale erkennt und umsetzt. Ziel ist es, durch aktives Handeln die Wirtschaftlichkeit und Rentabilität unserer Projekte nachhaltig zu steigern. Gehalt: ab € 55.000 brutto jährlich, mit Bereitschaft zur Überzahlung je nach Qualifikation und Berufserfahrung.',
+    subject:'Bewerbung%20Senior%20Kalkulant%20%26%20Technischer%20Einkaeufer%20(m%2Fw%2Fd)'
+  }
+];
+const jobCard=(j,i)=>`<details class="job-card"${i===0?' open':''}>
+  <summary>
+    <div class="job-sum-main">
+      <span class="job-badge">${j.badge}</span>
+      <h3>${j.title}</h3>
+      <div class="job-meta">${j.meta.map(m=>`<span>${m}</span>`).join('')}</div>
+    </div>
+    <span class="job-toggle" aria-hidden="true"><b class="t-open">Details öffnen +</b><b class="t-close">Schließen –</b></span>
+  </summary>
+  <div class="job-body">
+    <p class="job-intro">${j.intro}</p>
+    <div class="job-cols">${j.sections.map(([h,items])=>`<div class="job-sec"><h4>${h}</h4><ul>${items.map(it=>`<li>${it}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="job-note"><b>${j.noteTitle}</b><p>${j.note}</p></div>
+    <div class="job-actions">
+      <a class="btn solid" href="mailto:jobs@esterbauer-haus.com?subject=${j.subject}">Jetzt auf diese Stelle bewerben ${arr}</a>
+      <a class="btn" href="tel:+43774820199">Direkt anrufen · +43 7748 20 199</a>
+    </div>
+  </div>
+</details>`;
+
+P.jobs=()=>`${phero('w_elektro','<span>Jobs &amp; Karriere · Moosdorf</span>','Mit Holz bauen.<br>Im Team <em>zuhause.</em>','25 Kolleginnen und Kollegen, eigene Fertigungshalle in Furkern und spannende Projekte im modernen Holzfertighaus- und Holzmodulbau in Salzburg, Oberösterreich und Bayern.')}
+<section class="section light"><div class="wrap">
+  <div class="grid2" style="align-items:end;margin-bottom:clamp(28px,3.6vw,44px)">
+    <div class="reveal"><span class="eyebrow">Offene Stellen · Furkern 15, 5141 Moosdorf</span><h2 class="h-l">Aktuelle <em>Schlüsselpositionen.</em></h2></div>
+    <p class="lead mute reveal">Kurze Entscheidungswege, direkter Draht zur Geschäftsführung und echte Verantwortung in einem familiengeführten Holzbaubetrieb. Klicken Sie auf eine Stelle für das vollständige Profil.</p>
+  </div>
+  <div class="job-cards">${JOBS.map(jobCard).join('')}</div>
+</div></section>
+<section class="section"><div class="wrap grid2" style="align-items:center">
+  <div class="reveal">
+    <span class="eyebrow">Direkt &amp; unkompliziert bewerben</span>
+    <h2 class="h-m" style="margin-bottom:18px">Kein langes Bewerbungsportal – <em>sprechen wir direkt.</em></h2>
+    <div class="prose"><p>Schicken Sie Ihren kurzen Lebenslauf einfach per E-Mail an Frau Veronika Esterbauer unter <a href="mailto:jobs@esterbauer-haus.com" style="color:var(--green-soft);text-decoration:underline;text-underline-offset:3px">jobs@esterbauer-haus.com</a> oder rufen Sie uns direkt an unter <a href="tel:+43774820199" style="color:var(--green-soft);text-decoration:underline;text-underline-offset:3px">+43 7748 20 199</a>.</p><p>Auch Initiativbewerbungen von erfahrenen Zimmerern, Tischlern, Monteuren und Holzbautechnikern sind jederzeit herzlich willkommen.</p></div>
+    <div class="btns" style="margin-top:22px"><a class="btn solid" href="mailto:jobs@esterbauer-haus.com?subject=Bewerbung%20Esterbauer%20Holzbau">Bewerbung per E-Mail senden ${arr}</a><a class="btn" href="/ueber-uns">Unternehmen kennenlernen</a></div>
+  </div>
   <div class="reveal"><div class="jobquote"><b>Was ich bei Esterbauer gut finde?</b><p>Ein Team, das an allen Seiten mit anpackt. Ein Ziel, das wir gemeinsam verfolgen: glückliche Kunden, die sich zuhause daheim fühlen.</p><small>Robert Sametinger · Zimmerer mit Leib und Seele</small></div>
-  <div class="img ratio-43" style="margin-top:28px"><img src="${im('truss')}" alt="Holz-Dachstuhl von Esterbauer Holzbau"></div></div>
+  <div class="img ratio-43" style="margin-top:24px"><img src="${im('truss')}" alt="Holz-Dachstuhl von Esterbauer Holzbau"></div></div>
 </div></section>`;
 
 P.kontakt=()=>`<section class="section light cta-sec" style="padding-top:150px"><div class="wrap grid2" style="align-items:start">
@@ -2181,7 +2322,7 @@ const DESC={
  referenzen:'10 gebaute Holzbau-Referenzen von Esterbauer: Einfamilienhäuser, Blockhaus-Aufstockung, 14 Doppelhaushälften in Palting & 4-geschoßiger Wohnbau in Oberndorf.',
  'holzbau-4-0':'Projekte & Holzbau 4.0 aus Oberösterreich: Serielle Sanierung, Holzhybridbau, Aufstockung, Modulbau, Doppelhäuser & Firmengebäude ab Werk Furkern.',
  'ueber-uns':'Esterbauer Holzbau GmbH in Moosdorf: Familienbetrieb seit 1992, 25 Mitarbeiter, eigene Fertigungshalle in Furkern & erster FSC-zertifizierter Holzbaubetrieb Europas.',
- jobs:'Jobs im Holzbau in Moosdorf (OÖ / Salzburg): Montagemitarbeiter & Produktionsmitarbeiter (m/w/d) in Vollzeit – regionale Baustellen, familiäres Team.',
+ jobs:'Jobs im Holzbau in Moosdorf (OÖ / Salzburg): Produktionsleiter, Senior Holzbautechniker (AV & Produktionssteuerung) sowie Senior Kalkulant & Technischer Einkäufer (m/w/d) in Vollzeit.',
  kontakt:'Kontakt zu Esterbauer Holzbau in Furkern 15, 5141 Moosdorf: Unverbindliches Erstgespräch, Katalog oder Rückruf anfragen · Tel. +43 7748 20 199.',
  impressum:'Impressum der Esterbauer Holzbau GmbH, Furkern 15, 5141 Moosdorf, Österreich.',
  datenschutz:'Datenschutzerklärung der Esterbauer Holzbau GmbH, Moosdorf.'
