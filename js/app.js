@@ -2994,8 +2994,55 @@ const GATE=[
 ];
 P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
   <div class="mk-img tri">${GATE.map(([h,t,x,k,alt,subs],i)=>`<a class="tp" href="/${h}"><img data-full src="${im(k)}" alt="${alt}" fetchpriority="high"><span class="tp-t"><i>0${i+1} / 03</i><b>${t}</b><em>${x}</em><small class="tp-sub">${subs}</small><u class="gt-go">Bereich öffnen ${arr}</u></span></a>`).join('')}</div>
-  <div class="mk-wood" aria-hidden="true"><img src="media/eb/wood_texture.webp" alt="" fetchpriority="high"></div>
+  <div class="mk-wood" aria-hidden="true"><img src="media/eb/wood_texture.webp?v=25" alt="" fetchpriority="high"></div>
   <svg class="mk-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkMtop" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9600" height="8900"><rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="520" fill="#000" data-ch="2">Holz.</text></g></mask></defs><rect x="-4000" y="-4000" width="9600" height="8900" fill="#1b211c" mask="url(#mkMtop)"/></svg>
+  <svg class="mk-svg mk-wood-fx" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="ebWoodPat" patternUnits="userSpaceOnUse" width="1600" height="900">
+        <image href="media/eb/wood_texture.webp?v=25" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+      </pattern>
+      <linearGradient id="ebWoodSide" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5d3a1a"/>
+        <stop offset="55%" stop-color="#3b230e"/>
+        <stop offset="100%" stop-color="#1e1106"/>
+      </linearGradient>
+      <linearGradient id="ebWoodGloss" x1="0%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#fff0cf" stop-opacity="0.28"/>
+        <stop offset="38%" stop-color="#ffffff" stop-opacity="0.04"/>
+        <stop offset="72%" stop-color="#221205" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#120902" stop-opacity="0.34"/>
+      </linearGradient>
+      <filter id="ebWoodShadow" x="-15%" y="-15%" width="130%" height="145%">
+        <feDropShadow dx="10" dy="22" stdDeviation="18" flood-color="#050806" flood-opacity="0.82"/>
+      </filter>
+      <filter id="ebWoodBevel" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="blur"/>
+        <feSpecularLighting in="blur" surfaceScale="5" specularConstant="0.72" specularExponent="22" lighting-color="#ffe7bc" result="spec">
+          <fePointLight x="360" y="80" z="340"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+        <feOffset in="SourceAlpha" dx="-4" dy="-5" result="offInner"/>
+        <feComposite in="SourceAlpha" in2="offInner" operator="out" result="innerEdge"/>
+        <feGaussianBlur in="innerEdge" stdDeviation="2.4" result="innerBlur"/>
+        <feFlood flood-color="#1c0f05" flood-opacity="0.72" result="darkColor"/>
+        <feComposite in="darkColor" in2="innerBlur" operator="in" result="innerShade"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="specIn"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <g class="mk-w-g">
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="#180e05" transform="translate(8 11)" filter="url(#ebWoodShadow)">Holz.</text>
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="url(#ebWoodSide)" transform="translate(6 8)">Holz.</text>
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="url(#ebWoodSide)" transform="translate(4 5.5)">Holz.</text>
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="#593818" transform="translate(2 3)">Holz.</text>
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="url(#ebWoodPat)" filter="url(#ebWoodBevel)">Holz.</text>
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="url(#ebWoodGloss)">Holz.</text>
+      <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="none" stroke="rgba(255,230,182,0.34)" stroke-width="1.3">Holz.</text>
+    </g>
+  </svg>
   <div class="mk-pre wrap"><h1 class="claim" data-nosplit aria-label="Architektur. In Holz gedacht. – Esterbauer Holzbau">Architektur. <em>In Holz gedacht.</em></h1><span class="mk-r">Holzbau · Moosdorf · Salzburg · OÖ · Bayern</span></div>
   <button type="button" class="mk-scroll" id="openScrollBtn" aria-label="Nach unten scrollen"><span>Scroll down</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i></button>
 </div></section>
@@ -3137,11 +3184,12 @@ function initB(){
   // Szenen: Fortschritt 0–1 als CSS-Variable
   const scenes=$$('[data-scene]',app).map(el=>({el,cur:0,first:true})),ph=$('.phero',app),rails=$$('.s-rail',app),hero=$('.s-hero',app),pars=$$('[data-par]',app),mask=$('.s-mask',app),chap=$('.s-chap',app);
   scenes.forEach(s=>{if(s.el.classList.contains('s-rail')){s.rn=$('.rail-n',s.el);s.rc=$$('.track figure',s.el).length;s.ln=0}});const measure=()=>{rails.forEach(rail=>{const tr=$('.track',rail);rail.style.setProperty('--tx',Math.max(0,tr.scrollWidth-innerWidth))})};measure();setTimeout(measure,600);addEventListener('resize',measure);cleanup.push(()=>removeEventListener('resize',measure));
-  // Wortmaske: Auto-Fit gegen Abschneiden auf jedem Smartphone + Skalierung exakt um den Stamm des „l“
-  scenes.forEach(s=>{if(!s.el.classList.contains('s-mask'))return;s.mg=$('.mk-g',s.el);s.mo=[800,430];const svg=$('.mk-svg',s.el),tx=$('text',s.el);const baseFs=parseFloat(tx.getAttribute('font-size'))||520;const fit=()=>{try{
+  // Wortmaske: Auto-Fit gegen Abschneiden auf jedem Smartphone + 3D-Massivholz-Sync + Skalierung exakt um den Stamm des „l“
+  scenes.forEach(s=>{if(!s.el.classList.contains('s-mask'))return;s.mg=$('.mk-g',s.el);s.wg=$('.mk-w-g',s.el);s.mo=[800,430];const svg=$('.mk-svg',s.el),tx=$('.mk-g text',s.el),wtx=$$('.mk-w-tx',s.el);const baseFs=parseFloat(tx.getAttribute('font-size'))||520;const fit=()=>{try{
     const rct=svg.getBoundingClientRect();
     const portrait=rct.height>rct.width;
-    tx.setAttribute('y',portrait?'520':'590');
+    const yVal=portrait?'520':'590';
+    tx.setAttribute('y',yVal);
     tx.style.transform='none';
     tx.style.fontSize=(portrait?Math.min(baseFs,240):baseFs)+'px';
     const sc=Math.max(rct.width/1600,rct.height/900)||1;
@@ -3153,6 +3201,8 @@ function initB(){
       const nextFs=Math.max(84,Math.floor(curFs*(maxW/bb.width)));
       tx.style.fontSize=nextFs+'px';
     }
+    const finalFs=tx.style.fontSize;
+    wtx.forEach(wt=>{wt.setAttribute('y',yVal);wt.style.fontSize=finalFs;});
     const b=tx.getExtentOfChar(+tx.dataset.ch||2);
     s.mo=[b.x+b.width*.5,b.y+b.height*.52];
     const oldR=s.mg.querySelector('rect');if(oldR)oldR.remove();
@@ -3160,7 +3210,7 @@ function initB(){
   let alive=true,spc=0,lastN=0;const root=document.documentElement,k=lenis?.095:.14;let svh=0;if(!lenis){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d);svh=d.offsetHeight;addEventListener('orientationchange',()=>setTimeout(()=>{svh=d.offsetHeight},400));cleanup.push(()=>d.remove())}
   const tick=()=>{if(!alive)return;requestAnimationFrame(tick);const vh=svh||innerHeight;
     scenes.forEach(s=>{const r=s.el.getBoundingClientRect(),span=r.height-vh;if(r.bottom<-vh||r.top>vh*2)return;const t=span>0?Math.max(0,Math.min(1,-r.top/span)):(r.top<vh?1:0);s.cur=s.first||reduce?t:s.cur+(t-s.cur)*k;s.first=false;if(Math.abs(t-s.cur)<.0004)s.cur=t;s.el.style.setProperty('--p',s.cur.toFixed(4));
-      if(s.mg){const mg=s.mg,mo=s.mo;const a=Math.max(0,Math.min(1,(s.cur-.12)/.6)),sc=Math.exp(Math.pow(a,1.6)*Math.log(240));mg.setAttribute('transform',`translate(${mo[0]} ${mo[1]}) scale(${sc.toFixed(3)}) translate(${-mo[0]} ${-mo[1]})`)}
+      if(s.mg){const mg=s.mg,mo=s.mo;const a=Math.max(0,Math.min(1,(s.cur-.12)/.6)),sc=Math.exp(Math.pow(a,1.6)*Math.log(240));const xf=`translate(${mo[0]} ${mo[1]}) scale(${sc.toFixed(3)}) translate(${-mo[0]} ${-mo[1]})`;mg.setAttribute('transform',xf);if(s.wg)s.wg.setAttribute('transform',xf)}
       if(s.rn){const n=Math.min(s.rc,1+Math.floor(s.cur*(s.rc+.2)));if(n!==s.ln){s.ln=n;s.rn.textContent=String(n).padStart(2,'0')}}
       if(s.el===chap){const n=s.cur<.3?1:s.cur<.63?2:3;if(chap.dataset.n!=n)chap.dataset.n=n}});
     if(hero)hero.classList.toggle('live',scenes[0].cur>.62);

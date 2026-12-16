@@ -2207,6 +2207,11 @@ h1:focus-visible,
 .s-open .mk-svg {
   z-index: 2 !important;
 }
+.s-open .mk-svg.mk-wood-fx {
+  z-index: 3 !important;
+  opacity: calc(1 - clamp(0, calc((var(--p) - .04) / .20), 1)) !important;
+  pointer-events: none !important;
+}
 .s-open .mk-pre {
   z-index: 4 !important;
 }
