@@ -1204,18 +1204,20 @@ html, body {
   text-shadow: 0 2px 16px rgba(0, 0, 0, .5);
 }
 
-/* 5. 3D-Konfigurator: saubere Preset-Labels auch bei 1280px (kein Abschneiden von Klassisch/Pultdach/Bungalow) */
+/* 5. 3D-Konfigurator: 5 Stilvorlagen sauber in EINER symmetrischen Reihe (null leeres 6. Feld!) */
 .kpre-row {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   gap: 8px !important;
 }
 .kpre-row button {
-  padding: 8px 10px 9px !important;
+  padding: 8px 6px 9px !important;
   min-width: 0;
+  justify-items: center !important;
+  text-align: center !important;
 }
 .kpre-row button b {
   font-family: "Inter Tight", var(--body) !important;
-  font-size: 12.5px !important;
+  font-size: 11.5px !important;
   font-weight: 600 !important;
   letter-spacing: .01em !important;
   text-transform: none !important;
@@ -1223,6 +1225,9 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+}
+.viewer.v-ready .v-ph {
+  visibility: hidden !important;
 }
 @media (max-width: 640px) {
   .konfig .viewer,
@@ -1672,29 +1677,53 @@ html, body {
   color: #f4f1ea !important;
 }
 
-/* 3. Next-Page-Leiste (.nxt-clean): Kein Text im Bild, sauberer Rahmen rechts */
+/* 3. Next-Page-Leiste (.nxt-clean): kompakt (~165px statt 860px!), kein Text im Bild, alles auf einer Achse */
 .nxt.nxt-clean {
+  height: auto !important;
   min-height: 0 !important;
   background: #161b17 !important;
-  border-top: 1px solid var(--eb-border);
+  border-top: 1px solid var(--eb-border) !important;
+  border-bottom: 1px solid var(--eb-border) !important;
   padding: clamp(28px, 3.6vw, 48px) 0 !important;
+  overflow: visible !important;
 }
 .nxt.nxt-clean::before,
 .nxt.nxt-clean::after {
   display: none !important;
 }
 .nxt.nxt-clean .nxt-in {
+  position: static !important;
+  inset: auto !important;
+  padding-bottom: 0 !important;
   display: grid !important;
-  grid-template-columns: 1fr auto auto !important;
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
   align-items: center !important;
-  gap: 24px !important;
+  gap: clamp(18px, 3vw, 36px) !important;
+}
+.nxt.nxt-clean .nxt-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.nxt.nxt-clean .nxt-copy .eyebrow {
+  margin: 0 !important;
+}
+.nxt.nxt-clean .nxt-t {
+  font-size: clamp(32px, 3.8vw, 58px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.02em !important;
+  padding-right: 0 !important;
+  color: #f4f1ea !important;
 }
 .nxt.nxt-clean .nxt-thumb {
-  width: 140px;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 2px;
-  display: block;
+  width: clamp(156px, 16vw, 220px) !important;
+  aspect-ratio: 16 / 10 !important;
+  overflow: hidden !important;
+  border-radius: 3px !important;
+  border: 1px solid rgba(242, 239, 232, .16) !important;
+  display: block !important;
+  flex: 0 0 auto;
 }
 .nxt.nxt-clean .nxt-thumb img {
   position: static !important;
@@ -1703,9 +1732,28 @@ html, body {
   object-fit: cover !important;
   transform: none !important;
   opacity: 1 !important;
+  display: block !important;
+}
+.nxt.nxt-clean .nxt-go {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 60px !important;
+  height: 60px !important;
+  flex: 0 0 60px !important;
+  border: 1px solid rgba(242, 239, 232, .34) !important;
+  background: rgba(242, 239, 232, .06) !important;
+  color: #f4f1ea !important;
+}
+.nxt.nxt-clean:hover .nxt-go {
+  background: #5a9638 !important;
+  border-color: #84c256 !important;
+  color: #ffffff !important;
 }
 @media (max-width: 680px) {
-  .nxt.nxt-clean .nxt-thumb { display: none; }
+  .nxt.nxt-clean .nxt-thumb { display: none !important; }
+  .nxt.nxt-clean .nxt-in { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .nxt.nxt-clean .nxt-go { width: 48px !important; height: 48px !important; flex: 0 0 48px !important; }
 }
 
 /* 4. Startseite: 3-Bereichs-Karten (.tp) & Masken-Captions (.mk-cap) — Bild frei, Text im eigenen dunklen Band */
@@ -2462,4 +2510,144 @@ body.menu-open .mbar {
     text-overflow: ellipsis !important;
     display: block !important;
   }
+}
+
+/* ==========================================================================
+   12. VERSION 5 DESKTOP- & ABSTANDS-FEINSCHLIFF (Audit über alle 14 Seiten)
+   ========================================================================== */
+
+/* 1. Scroll-Down-Button noch kontrastreicher */
+.mk-scroll {
+  border-color: #84c256 !important;
+  background: rgba(18, 25, 19, .94) !important;
+  color: #ffffff !important;
+}
+
+/* 2. Dachformen (#/haeuser): 2x2 dunkle Karten (statt 4 schmale weiße Kacheln!) */
+.roofs {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+.roof,
+.section .roof,
+.section.light .roof {
+  background: #232a24 !important;
+  border: 1px solid rgba(242, 239, 232, .14) !important;
+  color: #f4f1ea !important;
+  padding: 22px 20px !important;
+  transition: border-color .25s ease, background .25s ease !important;
+}
+.roof:hover {
+  border-color: #84c256 !important;
+  background: #29322a !important;
+}
+.roof b {
+  color: #ffffff !important;
+}
+.roof p {
+  color: rgba(242, 239, 232, .8) !important;
+}
+.roof svg {
+  color: #84c256 !important;
+}
+@media (max-width: 560px) {
+  .roofs {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 3. Referenz-Strip (#/architekten & #/projekte): alle Karten auf einer geraden horizontalen Linie! */
+.refs-strip {
+  align-items: stretch !important;
+}
+.refs-strip .rf,
+.refs-strip .rf:nth-child(even),
+.refs-strip .rf:nth-child(3n) {
+  margin-top: 0 !important;
+  flex: 0 0 clamp(280px, 27vw, 390px) !important;
+}
+.refs-strip .rf .rf-img,
+.refs-strip .rf:nth-child(3n) .rf-img {
+  aspect-ratio: 4 / 3 !important;
+}
+@media (max-width: 820px) {
+  .refs-strip .rf,
+  .refs-strip .rf:nth-child(even),
+  .refs-strip .rf:nth-child(3n) {
+    flex: 0 0 78vw !important;
+    margin-top: 0 !important;
+  }
+}
+
+/* 4. Jobs (#/jobs): kein überstehendes grünes Dreieck bei .jobquote + einzeilige Bewerben-Buttons */
+.jobquote::after {
+  display: none !important;
+}
+.jobs-list a .btn,
+.jobs-list a > span:last-child,
+.jobs-list a > b:last-child {
+  white-space: nowrap !important;
+}
+
+/* 5. Fotorundgang (#/rundgang): einzeilige Raum-Titel auf gerader Linie, kein 9.-Bild-Überhang, einzeilige Hint-Pill */
+.pt-rooms {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(146px, 160px) !important;
+  gap: 12px !important;
+  align-items: start !important;
+  padding: 14px 4px 10px !important;
+  overflow-x: auto !important;
+}
+.pt-rooms button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  gap: 5px !important;
+}
+.pt-rooms button img {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.pt-rooms button span {
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+.pt-rooms button small {
+  font-size: 12px !important;
+  color: rgba(242, 239, 232, .68) !important;
+}
+@media (min-width: 821px) {
+  .pt-hint {
+    white-space: nowrap !important;
+    font-size: 12px !important;
+  }
+}
+
+/* 6. Kontrast & volle Breite (#/ablauf, #/privat, #/haeuser) */
+.feat .n,
+.section.light .feat .n {
+  color: #9cd372 !important;
+  font-weight: 600 !important;
+}
+.faq {
+  max-width: 100% !important;
+}
+.hrow-t .n,
+.hrow-t .n i {
+  color: rgba(242, 239, 232, .72) !important;
+}
+.s-voices figcaption,
+.section.light .s-voices figcaption {
+  color: rgba(242, 239, 232, .84) !important;
 }
