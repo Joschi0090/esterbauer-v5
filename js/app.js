@@ -3357,7 +3357,9 @@ function initB(){
     const finalFs=tx.style.fontSize;
     wtx.forEach(wt=>{wt.setAttribute('y',yVal);wt.style.fontSize=finalFs;});
     const b=tx.getExtentOfChar(+tx.dataset.ch||2);
-    s.mo=[b.x+b.width*.5,b.y+b.height*.52];
+    const ls=parseFloat(getComputedStyle(tx).letterSpacing)||0;
+    const glyphW=Math.max(10,b.width-Math.max(0,ls));
+    s.mo=[b.x+glyphW*.48,b.y+b.height*.52];
     const oldR=s.mg.querySelector('rect');if(oldR)oldR.remove();
   }catch(e){}};fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,400);setTimeout(fit,1200);addEventListener('resize',fit);addEventListener('orientationchange',fit);cleanup.push(()=>{removeEventListener('resize',fit);removeEventListener('orientationchange',fit)})});
   let alive=true,spc=0,lastN=0;const root=document.documentElement,k=lenis?.095:.14;let svh=0;if(!lenis){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(d);svh=d.offsetHeight;addEventListener('orientationchange',()=>setTimeout(()=>{svh=d.offsetHeight},400));cleanup.push(()=>d.remove())}
