@@ -2283,7 +2283,7 @@ function route(){
   let html,key=a||'home';
   if(!a)html=P.home();
   else if(a==='privat')html=P.privat();
-  else if(a==='architekten')html=P.architekten();
+  else if(a==='architekten'||a==='architektur')html=P.architekten();
   else if(a==='projekte')html=P.projekte();
   else if(a==='haeuser')html=b?P.haus(b):P.haeuser();
   else if(a==='konfigurator')html=P.konfigurator();
@@ -2343,7 +2343,7 @@ const DESC={
 const TITLE={
  home:'Holzhaus bauen in Salzburg, OÖ & Bayern | Esterbauer Holzbau',
  privat:'Holzhaus bauen & aufstocken · Privatkunden',
- architekten:'Holzbau für Architekten · Werkplanung & Holzhybrid',
+ architekten:'Architektur in Holz · Werkplanung & Holzhybrid',
  projekte:'Projekte & Holzbau 4.0 · Wohnbau, Gewerbe & Sanierung',
  haeuser:'Holzhaus-Typen: Modern, Bungalow, Blockhaus & mehr',
  konfigurator:'3D-Holzhaus-Konfigurator · Online planen',
@@ -3142,8 +3142,8 @@ P.referenz=(slug)=>{const r=REFS.find(x=>x.slug===slug);if(!r)return P.notfound(
 ${nextB('referenzen/'+next.slug,'Nächste Referenz · '+next.ort,next.fam,next.video?'oposter':next.imgs[0])}`};
 /* ===== Version 3: Einstieg mit drei Bereichen, Architekten, Projekte ===== */
 const GATE=[
- ['privat','Privat','Holzhaus bauen, aufstocken, gesund wohnen.','media/eb/hero.webp','Esterbauer Architektur in Holz – Wohnhaus','Häuser · Ablauf & FAQ · 3D-Konfigurator · Rundgang'],
  ['architekten','Architektur','Ihr Entwurf, millimetergenau in Holz gebaut.','media/eb/eb_01.webp','Gebaute Holzarchitektur in Bergheim','Werkplanung · Holzhybrid · Gebaute Referenzen'],
+ ['privat','Privat','Holzhaus bauen, aufstocken, gesund wohnen.','media/eb/hero.webp','Esterbauer Architektur in Holz – Wohnhaus','Häuser · Ablauf & FAQ · 3D-Konfigurator · Rundgang'],
  ['projekte','Projekte','Wohnbau, Gewerbe &amp; Holzbau 4.0.','h40_2','Modernes Holzhybrid-Firmengebäude von Esterbauer Holzbau','Serielle Sanierung · Hybrid · Doppelhaus · Gewerbe']
 ];
 P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
@@ -3208,7 +3208,7 @@ P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
 ${ebBlock('Portfolio · 01','Gebaute <em>Architektur.</em>',EB_BLOCKS.b1,false,false)}
 <section class="eb-feature"><div class="wrap eb-feature-in">
   <div><span class="eyebrow">Partnerschaft auf Augenhöhe</span><h2 class="h-l">Ihr Entwurf.<br><em>Unser Handwerk.</em></h2><p class="lead">Individueller Holzbau · Holzhybridbau · Bauen im Bestand</p></div>
-  <div class="btns"><a class="btn eb-btn-inv" href="/architekten">Bereich Architekten ${arr}</a><a class="btn eb-btn-ghost" href="/kontakt">Projekt besprechen</a></div>
+  <div class="btns"><a class="btn eb-btn-inv" href="/architekten">Bereich Architektur ${arr}</a><a class="btn eb-btn-ghost" href="/kontakt">Projekt besprechen</a></div>
 </div></section>
 ${ebBlock('Portfolio · 02','Räume mit <em>Charakter.</em>',EB_BLOCKS.b2,true,false)}
 <section class="eb-band"><div class="wrap eb-band-in">
@@ -3228,9 +3228,9 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
 const segRow=(k,ey,t,alt,x,i,n,href,btn)=>`<div class="hrow st${i%2?' rev':''}"><span class="hrow-img" data-zoom="${k}"><img src="${im(k)}" alt="${alt}" data-par></span><div class="hrow-t"><span class="n">0${i+1} <i>/ 0${n}</i></span><span class="k">${ey}</span><h3 class="t" data-split>${t}</h3><p class="p">${x}</p>${href?`<a class="btn" href="/${href}">${btn} ${arr}</a>`:''}</div></div>`;
 const refStrip=(list,ey,h)=>`<section class="section s-refs"><div class="wrap refs-head"><div><span class="eyebrow">${ey}</span><h2 class="h-l">${h}</h2></div><div><a class="btn" href="/referenzen">Alle Referenzen ${arr}</a></div></div>
   <div class="refs-strip" data-drag tabindex="0" role="region" aria-label="Referenzprojekte, seitlich scrollbar">${list.map((r,i)=>`<a class="rf" href="/referenzen/${r.slug}" draggable="false"><span class="rf-img"><img src="${im(r.video?'oposter':r.imgs[0])}" alt="${r.fam}, ${r.ort}" draggable="false"></span><span class="rf-k">0${i+1} ${r.fam===r.typ?'':' · '+r.typ}</span><span class="rf-t">${r.fam}</span><span class="rf-o">${r.ort}</span></a>`).join('')}<a class="rf rf-end" href="/referenzen"><span class="rf-t">Alle <em>Referenzen</em></span><span class="nxt-go">${arr}</span></a></div></section>`;
-P.architekten=()=>`${phero('r_duelger1','<span>Architekten &amp; Planer</span>','Ihr Entwurf, <em>präzise in Holz gebaut.</em>','Wir übersetzen anspruchsvolle Architektur in ausführbare Werkplanung und maßgefertigte Holzelemente – trocken vorproduziert in Furkern, termintreu montiert in Salzburg, Oberösterreich und Bayern.')}
+P.architekten=()=>`${phero('r_duelger1','<span>Architektur</span>','Ihr Entwurf, <em>präzise in Holz gebaut.</em>','Wir übersetzen anspruchsvolle Architektur in ausführbare Werkplanung und maßgefertigte Holzelemente – trocken vorproduziert in Furkern, termintreu montiert in Österreich und Bayern.')}
 <section class="section light"><div class="wrap">
-  <div class="grid2" style="align-items:end;margin-bottom:clamp(36px,5vw,80px)"><div class="reveal"><span class="eyebrow">Partnerschaft auf Augenhöhe</span><h2 class="h-l">Was wir für Architekten <em>übernehmen.</em></h2></div><p class="lead mute reveal">Sie gestalten Raum und Proportion – wir sichern Bauphysik, Detailanschlüsse, Vorfertigung und Montage. Ohne Qualitätsverlust zwischen Plan und Baustelle.</p></div>
+  <div class="grid2" style="align-items:end;margin-bottom:clamp(36px,5vw,80px)"><div class="reveal"><span class="eyebrow">Architektur · Partnerschaft auf Augenhöhe</span><h2 class="h-l">Was wir im Bereich Architektur <em>übernehmen.</em></h2></div><p class="lead mute reveal">Sie gestalten Raum und Proportion – wir sichern Bauphysik, Detailanschlüsse, Vorfertigung und Montage. Ohne Qualitätsverlust zwischen Plan und Baustelle.</p></div>
   <ul class="pts big">
     <li class="b-up"><b>Entwurfstreue Werkplanung</b><span>Wir übernehmen Ihren Entwurf 1:1 in CAD-Werkplanung und lösen anspruchsvolle Details konstruktiv sauber.</span></li>
     <li class="b-up"><b>Direkte Bauleitung</b><span>Kein Umweg über wechselnde Bauleiter: Sie sprechen direkt mit unserem Holzbaumeister und der technischen Planung.</span></li>
@@ -3255,17 +3255,17 @@ P.projekte=()=>`${phero('w_wand','<span>Projekte &amp; Holzbau 4.0</span>','Vorf
 </div></section>
 <section class="section"><div class="wrap"><div class="grid2" style="align-items:end;margin-bottom:28px"><div class="reveal"><span class="eyebrow">Werk Furkern · FSC-zertifiziert seit 2006</span><h2 class="h-m">Serie und Handwerk <em>unter einem Dach.</em></h2></div><p class="lead mute reveal">14 Doppelhaushälften in Palting, 4 Geschoße in einer Woche in Oberndorf und unser eigener Standort in Furkern.</p></div><div class="reveal">${gallery(['w_halle','w_halle2','dop3','furkern'])}</div></div></section>
 ${refStrip(REFS.filter(r=>r.video||/Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ)).concat(REFS.filter(r=>r.imgs.length&&!/Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ))).slice(0,6),'Projekt-Referenzen','Gebaut, übergeben, <em>bezogen.</em>')}
-${ctaBlock(true)}${nextB('architekten','Nächster Bereich','Architekten','r_duelger1')}`;
+${ctaBlock(true)}${nextB('architekten','Nächster Bereich','Architektur','r_duelger1')}`;
 const SUBNAVS={
+  architekten:{label:'Architektur',items:[['/architekten','Übersicht'],['/referenzen','Referenzen'],['/ablauf','Vorfertigung & Ablauf'],['/projekte','Holzhybrid & Projekte']]},
   privat:{label:'Privat',items:[['/privat','Übersicht'],['/haeuser','Unsere Häuser'],['/ablauf','Ablauf, Weg & FAQ'],['/konfigurator','3D-Konfigurator'],['/rundgang','Fotorundgang']]},
-  architekten:{label:'Architekten',items:[['/architekten','Übersicht'],['/referenzen','Referenzen'],['/ablauf','Vorfertigung & Ablauf'],['/projekte','Holzhybrid & Projekte']]},
   projekte:{label:'Projekte',items:[['/projekte','Projekte & Holzbau 4.0'],['/haeuser/doppel-reihenhaus','Doppel- & Reihenhaus'],['/haeuser/firmengebaeude','Firmengebäude'],['/referenzen','Referenzen']]},
   unternehmen:{label:'Unternehmen',items:[['/ueber-uns','Über uns'],['/referenzen','Referenzen'],['/jobs','Jobs'],['/kontakt','Kontakt']]}
 };
 const SEGOF=(a,b)=>{
   if(a==='haeuser'&&(b==='doppel-reihenhaus'||b==='firmengebaeude'))return 'projekte';
   if(['privat','haeuser','weg-zum-haus','konfigurator','rundgang','ablauf'].includes(a))return 'privat';
-  if(a==='architekten')return 'architekten';
+  if(a==='architekten'||a==='architektur')return 'architekten';
   if(['projekte','holzbau-4-0'].includes(a))return 'projekte';
   if(['ueber-uns','referenzen','jobs','kontakt'].includes(a))return 'unternehmen';
   return '';

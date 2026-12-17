@@ -17,7 +17,7 @@
   <link rel="preload" href="./fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles/fonts.css">
   <link rel="stylesheet" href="./styles/base.css">
-  <link rel="stylesheet" href="./styles/calm.css?v=29">
+  <link rel="stylesheet" href="./styles/calm.css?v=30">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -103,6 +103,21 @@
     <div class="nav-main">
       <div class="nav-dd">
         <div class="nav-dd-head">
+          <a href="/architekten" data-seg="architekten">Architektur</a>
+          <button type="button" class="dd-toggle" aria-expanded="false" aria-label="Unterpunkte Architektur öffnen">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </button>
+        </div>
+        <div class="dd-panel" role="menu">
+          <a href="/architekten" role="menuitem"><b>Übersicht Architektur</b><span>Werkplanung &amp; Ausführung in Holz</span></a>
+          <a href="/referenzen" role="menuitem"><b>Gebaute Referenzen</b><span>10 realisierte Projekte im Detail</span></a>
+          <a href="/ablauf" role="menuitem"><b>Vorfertigung &amp; Ablauf</b><span>Millimetergenau aus unserer Halle</span></a>
+          <a href="/projekte" role="menuitem"><b>Holzhybrid &amp; Projekte</b><span>Mehrgeschoßig, Bestand &amp; Serie</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <div class="nav-dd-head">
           <a href="/privat" data-seg="privat">Privat</a>
           <button type="button" class="dd-toggle" aria-expanded="false" aria-label="Unterpunkte Privat öffnen">
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
@@ -114,21 +129,6 @@
           <a href="/ablauf" role="menuitem"><b>Ablauf, Weg &amp; FAQ</b><span>Grundstück, Budget, 3D-Montage &amp; 9 FAQs</span></a>
           <a href="/konfigurator" role="menuitem"><b>3D-Konfigurator</b><span>Hausform, Dach &amp; Fassade in 3D testen</span></a>
           <a href="/rundgang" role="menuitem"><b>Fotorundgang</b><span>179 m² Musterhaus Raum für Raum</span></a>
-        </div>
-      </div>
-
-      <div class="nav-dd">
-        <div class="nav-dd-head">
-          <a href="/architekten" data-seg="architekten">Architekten</a>
-          <button type="button" class="dd-toggle" aria-expanded="false" aria-label="Unterpunkte Architekten öffnen">
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-          </button>
-        </div>
-        <div class="dd-panel" role="menu">
-          <a href="/architekten" role="menuitem"><b>Übersicht Architekten</b><span>Werkplanung &amp; Ausführung in Holz</span></a>
-          <a href="/referenzen" role="menuitem"><b>Gebaute Referenzen</b><span>10 realisierte Projekte im Detail</span></a>
-          <a href="/ablauf" role="menuitem"><b>Vorfertigung &amp; Ablauf</b><span>Millimetergenau aus unserer Halle</span></a>
-          <a href="/projekte" role="menuitem"><b>Holzhybrid &amp; Projekte</b><span>Mehrgeschoßig, Bestand &amp; Serie</span></a>
         </div>
       </div>
 
@@ -157,7 +157,7 @@
         <div class="dd-panel" role="menu">
           <a href="/ueber-uns" role="menuitem"><b>Über uns</b><span>Familienbetrieb seit 1992 in Moosdorf</span></a>
           <a href="/referenzen" role="menuitem"><b>Referenzen</b><span>Alle realisierten Bauvorhaben</span></a>
-          <a href="/jobs" role="menuitem"><b>Jobs &amp; Karriere</b><span>Offene Stellen in Halle &amp; Montage</span></a>
+          <a href="/jobs" role="menuitem"><b>Jobs &amp; Karriere</b><span>Aktuelle Stellen in Moosdorf</span></a>
           <a href="/kontakt" role="menuitem"><b>Kontakt &amp; Anfahrt</b><span>Furkern 15 · 5141 Moosdorf</span></a>
         </div>
       </div>
@@ -179,6 +179,17 @@
       <div class="ov-cols">
         <div class="ov-group">
           <span class="ov-group-num">01 / Bereich</span>
+          <a class="ov-group-title" href="/architekten">Architektur</a>
+          <ul class="ov-sublist">
+            <li><a href="/architekten">Übersicht Architektur</a></li>
+            <li><a href="/referenzen">Gebaute Referenzen</a></li>
+            <li><a href="/ablauf">Vorfertigung &amp; Ablauf</a></li>
+            <li><a href="/projekte">Holzhybrid &amp; Projekte</a></li>
+          </ul>
+        </div>
+
+        <div class="ov-group">
+          <span class="ov-group-num">02 / Bereich</span>
           <a class="ov-group-title" href="/privat">Privat</a>
           <ul class="ov-sublist">
             <li><a href="/privat">Übersicht Privat</a></li>
@@ -190,17 +201,6 @@
             <li><a href="/ablauf">Ablauf, Weg &amp; FAQ</a></li>
             <li><a href="/konfigurator">3D-Konfigurator</a></li>
             <li><a href="/rundgang">Fotorundgang</a></li>
-          </ul>
-        </div>
-
-        <div class="ov-group">
-          <span class="ov-group-num">02 / Bereich</span>
-          <a class="ov-group-title" href="/architekten">Architekten</a>
-          <ul class="ov-sublist">
-            <li><a href="/architekten">Übersicht Architekten</a></li>
-            <li><a href="/referenzen">Gebaute Referenzen</a></li>
-            <li><a href="/ablauf">Vorfertigung &amp; Ablauf</a></li>
-            <li><a href="/projekte">Holzhybrid &amp; Projekte</a></li>
           </ul>
         </div>
 
@@ -248,8 +248,8 @@
 
   <div class="mbar" id="mbar">
     <div class="segs segs-m">
+      <a href="/architekten" data-seg="architekten">Architektur</a>
       <a href="/privat" data-seg="privat">Privat</a>
-      <a href="/architekten" data-seg="architekten">Architekten</a>
       <a href="/projekte" data-seg="projekte">Projekte</a>
     </div>
     <a href="tel:+43774820199">Anrufen</a>
@@ -314,7 +314,7 @@
   </div>
   <div class="toast" id="toast"></div>
 
-  <script src="./js/lenis.min.js?v=29"></script>
-  <script src="./js/app.js?v=29"></script>
+  <script src="./js/lenis.min.js?v=30"></script>
+  <script src="./js/app.js?v=30"></script>
 </body>
 </html>
