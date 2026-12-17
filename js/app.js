@@ -131,7 +131,7 @@ function initChecks(){$$('[data-check]').forEach(f=>{let st=1;const steps=$$('[d
 const testi=(n)=>`<div class="testi">${TESTI.slice(0,n).map(([t,a])=>`<figure><div><div class="stars">★★★★★</div><blockquote>„${t}“</blockquote></div><figcaption>${a} · Bauherr</figcaption></figure>`).join('')}</div>`;
 const ctaBlock=(light=true)=>`<section class="section ${light?'light':''} cta-sec" id="kontakt-block"><div class="wrap grid2">
   <div class="reveal"><span class="eyebrow">Erstgespräch · Unverbindlich</span><h2 class="h-xl">Klarheit für Ihr<br><em>Holzbau-Projekt.</em></h2><p class="lead" style="margin-top:18px;opacity:.85">Vier kurze Angaben genügen – wir melden uns persönlich aus Moosdorf.</p>
-  <div class="addr"><b>Esterbauer Holzbau GmbH</b><span>Furkern 15 · 5141 Moosdorf · Salzburg · OÖ · Bayern</span><a href="tel:+43774820199">T +43 7748 20 199</a><a href="mailto:office@esterbauer-haus.com">office@esterbauer-haus.com</a></div></div>
+  <div class="addr"><b>Esterbauer Holzbau GmbH</b><span>Furkern 15 · 5141 Moosdorf · Österreich und Bayern</span><a href="tel:+43774820199">T +43 7748 20 199</a><a href="mailto:office@esterbauer-haus.com">office@esterbauer-haus.com</a></div></div>
   ${checkForm()}</div></section>`;
 const phero=(img,crumb,title,text,video)=>`<header class="phero phero-split"><div class="wrap phero-grid"><div class="phero-copy"><div class="crumb"><a href="/">Esterbauer</a><span>/</span>${crumb}</div><h1>${title}</h1>${text?`<p>${text}</p>`:''}</div><div class="phero-media">${video?`<video muted loop playsinline preload="none" poster="${im(img)}" data-src="${video}"></video>`:`<img src="${im(img)}" alt="" fetchpriority="high">`}</div></div></header>`;
 const gallery=(keys)=>`<div class="gal">${keys.map(k=>`<div class="img b-img" data-zoom="${k}"><img src="${im(k)}" alt="" loading="lazy"></div>`).join('')}</div>`;
@@ -3197,7 +3197,7 @@ P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
       <text class="mk-w-tx" x="800" y="590" text-anchor="middle" font-size="520" fill="none" stroke="rgba(255,230,182,0.34)" stroke-width="1.3">Holz.</text>
     </g>
   </svg>
-  <div class="mk-pre wrap"><h1 class="claim" data-nosplit aria-label="Architektur. In Holz gedacht. – Esterbauer Holzbau">Architektur. <em>In Holz gedacht.</em></h1><span class="mk-r">Holzbau · Moosdorf · Salzburg · OÖ · Bayern</span></div>
+  <div class="mk-pre wrap"><h1 class="claim" data-nosplit aria-label="Architektur. In Holz gedacht. – Esterbauer Holzbau">Architektur. <em>In Holz gedacht.</em></h1><span class="mk-r">Holzbau · Österreich und Bayern</span></div>
   <button type="button" class="mk-scroll" id="openScrollBtn" aria-label="Nach unten scrollen"><span>Scroll down</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i></button>
 </div></section>
 <section class="section light eb-intro"><div class="wrap grid2" style="align-items:center">
