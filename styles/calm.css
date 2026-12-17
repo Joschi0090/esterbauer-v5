@@ -2188,21 +2188,20 @@ h1:focus-visible,
   box-shadow: none !important;
 }
 
-/* B. Echte Holztextur hinter der "Holz."-Maske + großer klickbarer Scroll-Down-Button mit Pfeil */
-.mk-wood {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: calc(1 - clamp(0, calc((var(--p) - .06) / .32), 1));
-  will-change: opacity;
+/* B. Samsung-Internet / Android-GPU-sicherer Start:
+      - color-scheme: dark verhindert Samsung Force-Dark-Inversion
+      - .mk-img.tri startet bei opacity: 0 auf #1b211c und blendet erst beim Scrollen ein
+      - Großer klickbarer Scroll-Down-Button immer 1-zeilig! */
+:root {
+  color-scheme: dark;
 }
-.mk-wood img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.06) saturate(1.06) brightness(0.98);
-  transform: scale(calc(1.08 - var(--a) * .08));
+.s-open,
+.s-open .pin {
+  background: #1b211c !important;
+}
+.s-open .mk-img.tri {
+  opacity: clamp(0, calc(var(--p) * 5), 1);
+  will-change: opacity;
 }
 .s-open .mk-svg {
   z-index: 2 !important;
@@ -2244,6 +2243,7 @@ h1:focus-visible,
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
+  white-space: nowrap !important;
   cursor: pointer;
   pointer-events: auto;
   opacity: calc(1 - clamp(0, var(--p) * 5, 1));
@@ -2369,9 +2369,14 @@ body.menu-open .mbar {
   }
   .mk-scroll {
     bottom: 28px !important;
-    padding: 10px 12px 10px 20px !important;
-    font-size: 13px !important;
+    padding: 9px 11px 9px 20px !important;
+    font-size: 12.5px !important;
+    letter-spacing: .13em !important;
     gap: 12px !important;
+    white-space: nowrap !important;
+  }
+  .mk-scroll span {
+    white-space: nowrap !important;
   }
   .mk-scroll i {
     width: 34px !important;

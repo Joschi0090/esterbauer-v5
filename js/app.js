@@ -219,7 +219,7 @@ const FACTS=()=>`<section class="section tight s-facts"><div class="wrap"><div c
 </div></div></section>`;
 const maskScene=c=>`<section class="s-mask" data-scene id="${c.id||'top'}"><div class="pin">
   <div class="mk-img"><img data-full src="${im(c.img)}" alt="${c.alt}"></div>
-  <svg class="mk-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkM${c.id||''}" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9600" height="8900"><rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="${c.fs||520}" fill="#000" data-ch="${c.ch}">${c.word}</text></g></mask></defs><rect x="-4000" y="-4000" width="9600" height="8900" fill="#363d37" mask="url(#mkM${c.id||''})"/></svg>
+  <svg class="mk-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkM${c.id||''}" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect x="0" y="0" width="1600" height="900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="${c.fs||520}" fill="#000" data-ch="${c.ch}">${c.word}</text></g></mask></defs><rect x="0" y="0" width="1600" height="900" fill="#1b211c" mask="url(#mkM${c.id||''})"/></svg>
   <div class="mk-pre wrap"><span class="eyebrow">${c.pre}</span><span class="mk-r">${c.r}</span></div>
   <div class="mk-cap wrap"><div><span class="eyebrow">${c.eb}</span><h2 data-nosplit>${c.h}</h2></div><div><p>${c.p}</p><a class="btn solid" href="/${c.href}">${c.btn} ${arr}</a></div></div>
 </div></section>`;
@@ -3148,12 +3148,11 @@ const GATE=[
 ];
 P.home=()=>`<section class="s-mask s-open" data-scene id="top"><div class="pin">
   <div class="mk-img tri">${GATE.map(([h,t,x,k,alt,subs],i)=>`<a class="tp" href="/${h}"><img data-full src="${im(k)}" alt="${alt}" fetchpriority="high"><span class="tp-t"><i>0${i+1} / 03</i><b>${t}</b><em>${x}</em><small class="tp-sub">${subs}</small><u class="gt-go">Bereich öffnen ${arr}</u></span></a>`).join('')}</div>
-  <div class="mk-wood" aria-hidden="true"><img src="media/eb/wood_texture.webp?v=25" alt="" fetchpriority="high"></div>
-  <svg class="mk-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkMtop" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9600" height="8900"><rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="520" fill="#000" data-ch="2">Holz.</text></g></mask></defs><rect x="-4000" y="-4000" width="9600" height="8900" fill="#1b211c" mask="url(#mkMtop)"/></svg>
-  <svg class="mk-svg mk-wood-fx" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="mk-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="mkMtop" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect x="0" y="0" width="1600" height="900" fill="#fff"/><g class="mk-g"><text x="800" y="590" text-anchor="middle" font-size="520" fill="#000" data-ch="2">Holz.</text></g></mask></defs><rect x="0" y="0" width="1600" height="900" fill="#1b211c" mask="url(#mkMtop)"/></svg>
+  <svg class="mk-svg mk-wood-fx" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <pattern id="ebWoodPat" patternUnits="userSpaceOnUse" width="1600" height="900">
-        <image href="media/eb/wood_texture.webp?v=25" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+      <pattern id="ebWoodPat" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" width="1600" height="900">
+        <image href="media/eb/wood_texture.webp?v=25" xlink:href="media/eb/wood_texture.webp?v=25" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
       </pattern>
       <linearGradient id="ebWoodSide" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#5d3a1a"/>
